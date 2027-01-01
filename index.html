@@ -1,485 +1,3041 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-glass="clear" data-icons="default" data-accent="blue">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmad Husain Ardiansyah, QA engineer and full-stack developer</title>
-<meta name="description" content="Portfolio of Ahmad Husain Ardiansyah (9Evz): quality assurance and full-stack development for healthcare systems, exploring Web3 and smart contracts.">
-<meta name="theme-color" content="#0B0B0C">
-<meta property="og:title" content="Ahmad Husain Ardiansyah (9Evz)">
-<meta property="og:description" content="QA engineer and full-stack developer building healthcare systems.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #0B0B0C;
-    --ink-2: #131315;
-    --paper: #E8E4DC;
-    --muted: #8B8B90;
-    --red: #E34234;
-    --gold: #C9A24B;
-    --line: rgba(232, 228, 220, .14);
-    --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-    --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
-    --gutter: clamp(1.25rem, 5vw, 3rem);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--ink); }
-  body {
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-  ::selection { background: var(--red); color: var(--paper); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>9Evz — macOS Tahoe 26</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — macOS TAHOE 26 LIQUID GLASS
+       ============================================================ */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 3D canvas sits behind everything and fades as you scroll */
-  #scene {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    display: block;
-    pointer-events: none;
-  }
-  main, header, footer { position: relative; z-index: 1; }
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.24);
+      --accent-text: #70baff;
 
-  /* top bar */
-  .bar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1rem var(--gutter);
-    background: linear-gradient(to bottom, rgba(11,11,12,.92), rgba(11,11,12,0));
-  }
-  .seal {
-    display: inline-grid;
-    place-items: center;
-    width: 2.25rem; height: 2.25rem;
-    background: var(--red);
-    color: var(--paper);
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1.2rem;
-    border-radius: 3px;
-    transform: rotate(-4deg);
-    flex: none;
-  }
-  .bar nav { display: flex; gap: 2rem; margin-left: auto; font-size: .95rem; }
-  .bar nav a { color: var(--muted); transition: color .2s; }
-  .bar nav a:hover { color: var(--paper); }
+      /* Optical Glass Parameters (Dark Default — Clear Glass) */
+      --lg-blur: 30px;
+      --lg-sat: 195%;
+      --lg-bright: 1.06;
 
-  .wallet {
-    display: inline-block;
-    font: inherit;
-    font-size: .95rem;
-    color: var(--paper);
-    background: transparent;
-    border: 1px solid var(--red);
-    padding: .45rem 1.1rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background .2s, border-color .2s, color .2s;
-    white-space: nowrap;
-  }
-  .wallet:hover { background: var(--red); }
+      --lg-win-bg: linear-gradient(145deg, rgba(30, 34, 48, 0.62) 0%, rgba(16, 19, 30, 0.56) 100%);
+      --lg-win-bg-solid: rgba(22, 25, 36, 0.94);
+      --lg-sidebar-bg: linear-gradient(160deg, rgba(44, 50, 72, 0.48) 0%, rgba(20, 24, 38, 0.44) 100%);
+      --lg-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+      --lg-pill-bg-solid: rgba(255, 255, 255, 0.11);
+      --lg-menu-bg: linear-gradient(160deg, rgba(38, 42, 60, 0.78) 0%, rgba(20, 23, 36, 0.74) 100%);
+      --lg-dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
 
-  /* hero */
-  .hero {
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    padding: 6rem var(--gutter) clamp(3rem, 9vh, 6rem);
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: pan-y;
-    cursor: grab;
-  }
-  .hero.dragging { cursor: grabbing; }
-  .hero::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, var(--ink) 0%, rgba(11,11,12,.75) 30%, rgba(11,11,12,0) 62%);
-    pointer-events: none;
-    z-index: -1;
-  }
-  .hero-inner { max-width: 44rem; }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(2.75rem, 7.2vw, 6.25rem);
-    line-height: 1.04;
-    letter-spacing: -.01em;
-  }
-  .hero .handle { color: var(--red); font-family: var(--serif); font-size: 1.25rem; margin-top: 1.25rem; }
-  .hero .lead { margin-top: 1.25rem; max-width: 30rem; color: #cfcbc3; }
-  .hero .actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
-  .btn {
-    display: inline-block;
-    background: var(--red);
-    color: var(--paper);
-    padding: .75rem 1.6rem;
-    border-radius: 3px;
-    font-weight: 500;
-    transition: background .2s;
-  }
-  .btn:hover { background: #c9372a; }
-  .link { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .2s; }
-  .link:hover { border-color: var(--paper); }
-  .vertical {
-    position: absolute;
-    right: calc(var(--gutter) * .8);
-    top: 7rem;
-    writing-mode: vertical-rl;
-    font-family: var(--serif);
-    font-size: 1.5rem;
-    letter-spacing: .5em;
-    color: var(--red);
-  }
-  .hint {
-    position: absolute;
-    right: var(--gutter);
-    bottom: clamp(3rem, 9vh, 6rem);
-    font-size: .85rem;
-    color: var(--muted);
-  }
+      --lg-rim-a: rgba(255, 255, 255, 0.52);
+      --lg-rim-b: rgba(255, 255, 255, 0.06);
+      --lg-rim-c: rgba(255, 255, 255, 0.28);
+      --lg-border: rgba(255, 255, 255, 0.18);
+      --lg-divider: rgba(255, 255, 255, 0.11);
 
-  /* the opening moment: text settles in once while the gate rises */
-  .hero-inner > * { opacity: 0; animation: settle 1s ease forwards; }
-  .hero-inner > :nth-child(1) { animation-delay: .5s; }
-  .hero-inner > :nth-child(2) { animation-delay: .8s; }
-  .hero-inner > :nth-child(3) { animation-delay: 1s; }
-  .hero-inner > :nth-child(4) { animation-delay: 1.2s; }
-  @keyframes settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      --lg-shadow-win: 0 36px 90px rgba(0, 0, 0, 0.58), 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --lg-shadow-inactive: 0 18px 46px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --lg-shadow-float: 0 22px 54px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
-  /* sections */
-  .section { padding: clamp(5rem, 12vw, 9rem) var(--gutter); background: var(--ink); }
-  .section.translucent { background: linear-gradient(to bottom, rgba(11,11,12,0), var(--ink) 14rem); padding-top: clamp(8rem, 16vw, 12rem); }
-  .wrap { max-width: 68rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(2rem, 6vw, 5rem); }
-  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.2; }
-  h2 span { display: block; color: var(--red); font-size: 1rem; margin-top: .4rem; font-weight: 400; }
-  .about p { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.6; max-width: 36rem; }
-  .about p + p { margin-top: 1.25rem; font-family: var(--sans); font-size: 1.0625rem; color: #cfcbc3; }
+      --text-primary: rgba(255, 255, 255, 0.96);
+      --text-secondary: rgba(235, 235, 245, 0.66);
+      --text-tertiary: rgba(235, 235, 245, 0.42);
+      --mb-text: #ffffff;
+      --mb-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 
-  .rows { list-style: none; }
-  .rows li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 1rem 2rem;
-    padding: 1.5rem 0 1.5rem 1rem;
-    border-top: 1px solid var(--line);
-    position: relative;
-  }
-  .rows li:last-child { border-bottom: 1px solid var(--line); }
-  .rows li::before {
-    content: "";
-    position: absolute; left: 0; top: -1px; bottom: -1px;
-    width: 3px; background: var(--red);
-    transform: scaleY(0); transform-origin: top;
-    transition: transform .3s ease;
-  }
-  .rows li:hover::before { transform: scaleY(1); }
-  .rows h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.3; }
-  .rows p { color: var(--muted); }
+      --surface-hover: rgba(255, 255, 255, 0.1);
+      --surface-active: rgba(255, 255, 255, 0.18);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --input-bg: rgba(0, 0, 0, 0.24);
+    }
 
-  dl.stack { display: grid; gap: 0; }
-  dl.stack div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 2rem; padding: 1.1rem 0 1.1rem 1rem; border-top: 1px solid var(--line); }
-  dl.stack div:last-child { border-bottom: 1px solid var(--line); }
-  dl.stack dt { font-family: var(--serif); font-size: 1.15rem; }
-  dl.stack dd { color: #cfcbc3; }
+    /* Tinted Glass Mode (Higher Legibility) */
+    html[data-glass="tinted"] {
+      --lg-blur: 42px;
+      --lg-sat: 165%;
+      --lg-win-bg: linear-gradient(145deg, rgba(22, 25, 36, 0.84) 0%, rgba(14, 16, 26, 0.82) 100%);
+      --lg-sidebar-bg: linear-gradient(160deg, rgba(30, 34, 48, 0.78) 0%, rgba(18, 20, 32, 0.76) 100%);
+      --lg-menu-bg: linear-gradient(160deg, rgba(28, 31, 44, 0.9) 0%, rgba(18, 20, 30, 0.88) 100%);
+      --lg-dock-bg: linear-gradient(180deg, rgba(34, 38, 52, 0.74) 0%, rgba(18, 21, 32, 0.68) 100%);
+    }
 
-  .contact { text-align: left; }
-  .contact .big { font-family: var(--serif); font-size: clamp(1.9rem, 4.6vw, 3.5rem); line-height: 1.25; max-width: 40rem; font-weight: 500; }
-  .contact .actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+    /* Light Mode */
+    html[data-theme="light"] {
+      --lg-bright: 1.04;
+      --lg-win-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(242, 246, 255, 0.56) 100%);
+      --lg-win-bg-solid: rgba(248, 250, 255, 0.96);
+      --lg-sidebar-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.58) 0%, rgba(235, 242, 255, 0.48) 100%);
+      --lg-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
+      --lg-pill-bg-solid: rgba(255, 255, 255, 0.58);
+      --lg-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(240, 245, 255, 0.78) 100%);
+      --lg-dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(238, 244, 255, 0.34) 100%);
 
-  footer {
-    background: var(--ink);
-    border-top: 1px solid var(--line);
-    padding: 2rem var(--gutter);
-    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
-    color: var(--muted); font-size: .9rem;
-  }
-  footer .clock { margin-left: auto; }
+      --lg-rim-a: rgba(255, 255, 255, 0.95);
+      --lg-rim-b: rgba(255, 255, 255, 0.25);
+      --lg-rim-c: rgba(255, 255, 255, 0.72);
+      --lg-border: rgba(255, 255, 255, 0.65);
+      --lg-divider: rgba(15, 23, 42, 0.09);
 
-  @media (max-width: 820px) {
-    .bar nav { display: none; }
-    .bar .wallet { margin-left: auto; }
-    .wrap { grid-template-columns: 1fr; }
-    .rows li, dl.stack div { grid-template-columns: 1fr; gap: .35rem; }
-    .hero::after { background: linear-gradient(to top, var(--ink) 0%, rgba(11,11,12,.8) 45%, rgba(11,11,12,0) 80%); }
-    .vertical, .hint { display: none; }
-  }
+      --lg-shadow-win: 0 32px 80px rgba(15, 23, 42, 0.24), 0 8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --lg-shadow-inactive: 0 16px 38px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      --lg-shadow-float: 0 20px 48px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  .no-webgl #scene { display: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero-inner > * { animation: none; opacity: 1; }
-    * { transition-duration: .01ms !important; }
-  }
-</style>
+      --text-primary: rgba(20, 22, 28, 0.95);
+      --text-secondary: rgba(20, 22, 28, 0.62);
+      --text-tertiary: rgba(20, 22, 28, 0.42);
+      --mb-text: #111827;
+      --mb-shadow: 0 1px 3px rgba(255, 255, 255, 0.75);
+      --accent-text: #0066cc;
+
+      --surface-hover: rgba(15, 23, 42, 0.06);
+      --surface-active: rgba(15, 23, 42, 0.11);
+      --card-bg: rgba(255, 255, 255, 0.56);
+      --input-bg: rgba(15, 23, 42, 0.055);
+    }
+
+    html[data-theme="light"][data-glass="tinted"] {
+      --lg-win-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 247, 255, 0.85) 100%);
+      --lg-sidebar-bg: linear-gradient(160deg, rgba(246, 249, 255, 0.84) 0%, rgba(232, 239, 252, 0.82) 100%);
+      --lg-menu-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 246, 255, 0.9) 100%);
+    }
+
+    /* 8 Accent Colors */
+    html[data-accent="blue"]     { --accent: #0a84ff; --accent-soft: rgba(10, 132, 255, 0.24); }
+    html[data-accent="purple"]   { --accent: #bf5af2; --accent-soft: rgba(191, 90, 242, 0.24); }
+    html[data-accent="pink"]     { --accent: #ff375f; --accent-soft: rgba(255, 55, 95, 0.24); }
+    html[data-accent="red"]      { --accent: #ff453a; --accent-soft: rgba(255, 69, 58, 0.24); }
+    html[data-accent="orange"]   { --accent: #ff9f0a; --accent-soft: rgba(255, 159, 10, 0.24); }
+    html[data-accent="yellow"]   { --accent: #ffd60a; --accent-soft: rgba(255, 214, 10, 0.26); }
+    html[data-accent="green"]    { --accent: #30d158; --accent-soft: rgba(48, 209, 88, 0.24); }
+    html[data-accent="graphite"] { --accent: #8e8e93; --accent-soft: rgba(142, 142, 147, 0.28); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: #060914;
+      font-size: 13px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       LIQUID GLASS SPECULAR INNER RIM UTILITY
+       ============================================================ */
+    .lg-rim {
+      position: relative;
+    }
+    .lg-rim::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--lg-rim-a) 0%, var(--lg-rim-b) 34%, var(--lg-rim-b) 66%, var(--lg-rim-c) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       FLOWING LAKE TAHOE GLASS WALLPAPERS (4 Themes)
+       ============================================================ */
+    #wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+    #wallpaper svg.wp-waves {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    #wallpaper.animate .wp-wave-1 { animation: wpDrift1 26s ease-in-out infinite alternate; }
+    #wallpaper.animate .wp-wave-2 { animation: wpDrift2 32s ease-in-out infinite alternate; }
+    @keyframes wpDrift1 {
+      from { transform: translate3d(-1.5%, 0.5%, 0) scale(1.02); }
+      to   { transform: translate3d(1.5%, -1%, 0) scale(1.05); }
+    }
+    @keyframes wpDrift2 {
+      from { transform: translate3d(1.2%, -0.8%, 0) scale(1.03); }
+      to   { transform: translate3d(-1.2%, 1%, 0) scale(1.0); }
+    }
+
+    #wallpaper[data-wp="tahoe-twilight"] {
+      background:
+        radial-gradient(ellipse 85% 60% at 18% 18%, rgba(34, 211, 238, 0.34), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 82% 20%, rgba(129, 140, 248, 0.38), transparent 62%),
+        radial-gradient(ellipse 80% 50% at 50% 92%, rgba(56, 189, 248, 0.3), transparent 58%),
+        linear-gradient(155deg, #050b1c 0%, #0b2046 42%, #133163 72%, #081229 100%);
+    }
+    #wallpaper[data-wp="tahoe-day"] {
+      background:
+        radial-gradient(ellipse 80% 58% at 22% 16%, rgba(186, 230, 253, 0.9), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 80% 22%, rgba(125, 211, 252, 0.72), transparent 60%),
+        radial-gradient(ellipse 85% 50% at 52% 90%, rgba(56, 189, 248, 0.52), transparent 60%),
+        linear-gradient(160deg, #dff3ff 0%, #8ed5fb 46%, #3da6ec 82%, #1e6fb8 100%);
+    }
+    #wallpaper[data-wp="obsidian"] {
+      background:
+        radial-gradient(ellipse 75% 55% at 20% 20%, rgba(203, 213, 225, 0.2), transparent 58%),
+        radial-gradient(ellipse 65% 50% at 82% 78%, rgba(100, 116, 139, 0.24), transparent 58%),
+        linear-gradient(150deg, #0b0d12 0%, #1a1e28 50%, #0d1016 100%);
+    }
+    #wallpaper[data-wp="sequoia-dusk"] {
+      background:
+        radial-gradient(ellipse 80% 55% at 20% 20%, rgba(244, 114, 182, 0.42), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 80% 22%, rgba(99, 102, 241, 0.44), transparent 60%),
+        radial-gradient(ellipse 80% 50% at 50% 90%, rgba(251, 146, 60, 0.4), transparent 58%),
+        linear-gradient(155deg, #161029 0%, #341d47 45%, #5b2848 76%, #1f1224 100%);
+    }
+
+    #brightnessOverlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9000;
+      transition: opacity 0.14s ease;
+    }
+
+    /* ============================================================
+       TOP MENU BAR — 100% TRANSPARENT (SIGNATURE macOS TAHOE 26!)
+       ============================================================ */
+    #menubar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent; /* Signature transparent Tahoe 26 menu bar */
+      color: var(--mb-text);
+      text-shadow: var(--mb-shadow);
+      font-size: 13px;
+      z-index: 5000;
+      user-select: none;
+    }
+    .mb-group { display: flex; align-items: center; gap: 2px; height: 100%; }
+    .mb-item, .mb-icon-btn {
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: 13px;
+      text-shadow: inherit;
+      cursor: default;
+      white-space: nowrap;
+      transition: background 0.12s ease;
+    }
+    .mb-icon-btn { padding: 0 7px; }
+    .mb-item:hover, .mb-item.open, .mb-icon-btn:hover, .mb-icon-btn.open {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .mb-item.active-app { font-weight: 700; }
+    #liveClock {
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: default;
+    }
+    #liveClock:hover, #liveClock.open {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(16px);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinning { animation: spin 0.9s linear infinite; }
+
+    /* ============================================================
+       FLOATING LIQUID GLASS MENUS & POPOVERS
+       ============================================================ */
+    .mac-menu {
+      position: fixed;
+      top: 32px;
+      min-width: 230px;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      box-shadow: var(--lg-shadow-float);
+      z-index: 6200;
+      display: none;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .mac-menu.open { display: flex; }
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      text-align: left;
+      cursor: default;
+    }
+    .menu-row:hover { background: var(--accent); color: #fff; }
+    .menu-row .shortcut { font-size: 11px; opacity: 0.65; }
+    .menu-row:hover .shortcut { opacity: 0.92; }
+    .menu-sep { height: 1px; background: var(--lg-divider); margin: 4px 10px; }
+    .menu-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      padding: 4px 11px 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Control Center Liquid Glass */
+    #controlCenter {
+      position: fixed;
+      top: 34px;
+      right: 12px;
+      width: 326px;
+      padding: 12px;
+      border-radius: 22px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      box-shadow: var(--lg-shadow-float);
+      z-index: 6300;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #controlCenter.open { display: flex; }
+    .cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--lg-divider);
+      border-radius: 16px;
+      padding: 10px 11px;
+    }
+    .cc-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .cc-toggle:hover { background: var(--surface-hover); }
+    .cc-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-active);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+    .cc-circle.on { background: var(--accent); color: #fff; }
+    .cc-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Notification Center (Click Clock) */
+    #notifCenter {
+      position: fixed;
+      top: 34px;
+      right: 12px;
+      width: 320px;
+      max-height: calc(100dvh - 120px);
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 22px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      box-shadow: var(--lg-shadow-float);
+      z-index: 6300;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #notifCenter.open { display: flex; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 11px; }
+    .cal-cell { padding: 4px 0; border-radius: 999px; }
+    .cal-cell.today { background: var(--accent); color: #fff; font-weight: 700; }
+
+    /* ============================================================
+       DESKTOP & DRAGGABLE ICONS
+       ============================================================ */
+    #desktop {
+      position: fixed;
+      inset: 0;
+      top: 28px;
+      bottom: 0;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .desk-icon {
+      position: absolute;
+      width: 88px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: default;
+      user-select: none;
+      border: 1px solid transparent;
+    }
+    .desk-icon:hover { background: rgba(255, 255, 255, 0.1); }
+    .desk-icon.selected { background: var(--accent-soft); border-color: rgba(255, 255, 255, 0.35); }
+    .desk-icon .di-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+      text-align: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .desk-icon.selected .di-label { background: var(--accent); text-shadow: none; }
+
+    /* Tahoe Icon Theme Modes (Global for Dock & Desktop) */
+    html[data-icons="dark"] .app-icon-svg { filter: brightness(0.76) contrast(1.14) saturate(0.85); }
+    html[data-icons="clear"] .app-icon-svg { filter: grayscale(1) brightness(1.18) opacity(0.82); }
+    html[data-icons="tinted"] .app-icon-svg { filter: sepia(1) hue-rotate(190deg) saturate(1.9) brightness(0.95); }
+    html[data-accent="purple"][data-icons="tinted"] .app-icon-svg { filter: sepia(1) hue-rotate(245deg) saturate(2.1); }
+    html[data-accent="pink"][data-icons="tinted"] .app-icon-svg { filter: sepia(1) hue-rotate(300deg) saturate(2.2); }
+    html[data-accent="green"][data-icons="tinted"] .app-icon-svg { filter: sepia(1) hue-rotate(88deg) saturate(1.8); }
+    html[data-accent="orange"][data-icons="tinted"] .app-icon-svg { filter: sepia(1) hue-rotate(5deg) saturate(2.1); }
+
+    /* ============================================================
+       TAHOE 26 WINDOWS (Concentric 24px Radius + Inset Floating Sidebar)
+       ============================================================ */
+    .mac-window {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      background: var(--lg-win-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      box-shadow: var(--lg-shadow-win);
+      overflow: hidden;
+      min-width: 290px;
+      min-height: 220px;
+      transition: box-shadow 0.2s ease, opacity 0.16s ease;
+    }
+    .mac-window.inactive { box-shadow: var(--lg-shadow-inactive); }
+    .mac-window.closed { display: none !important; }
+    .mac-window.anim-in { animation: winOpen 0.24s cubic-bezier(0.16, 0.9, 0.28, 1); }
+    @keyframes winOpen {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .win-titlebar {
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      user-select: none;
+      cursor: default;
+      position: relative;
+      z-index: 5;
+    }
+    .win-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .tl {
+      width: 12.5px;
+      height: 12.5px;
+      border-radius: 999px;
+      border: 0.5px solid rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .tl span { opacity: 0; transition: opacity 0.1s ease; pointer-events: none; }
+    .traffic-lights:hover .tl span { opacity: 1; }
+    .tl-close { background: #ff5f57; }
+    .tl-min   { background: #febc2e; }
+    .tl-zoom  { background: #28c840; }
+    .mac-window.inactive .tl { background: rgba(142, 142, 147, 0.36); border-color: rgba(255, 255, 255, 0.12); }
+    .mac-window.inactive .traffic-lights:hover .tl-close { background: #ff5f57; }
+    .mac-window.inactive .traffic-lights:hover .tl-min   { background: #febc2e; }
+    .mac-window.inactive .traffic-lights:hover .tl-zoom  { background: #28c840; }
+
+    /* Window Tiling Popover (Hover Green Button) */
+    .tile-popover {
+      position: absolute;
+      top: 22px;
+      left: 34px;
+      width: 150px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      box-shadow: var(--lg-shadow-float);
+      display: none;
+      flex-direction: column;
+      gap: 1px;
+      z-index: 7000;
+    }
+    .tile-popover.show { display: flex; }
+
+    /* Multi-edge Resize Handles */
+    .rz-se { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; z-index: 25; }
+    .rz-sw { position: absolute; left: 0; bottom: 0; width: 16px; height: 16px; cursor: nesw-resize; z-index: 25; }
+    .rz-e  { position: absolute; right: 0; top: 44px; bottom: 16px; width: 5px; cursor: ew-resize; z-index: 20; }
+    .rz-s  { position: absolute; bottom: 0; left: 16px; right: 16px; height: 5px; cursor: ns-resize; z-index: 20; }
+    .rz-w  { position: absolute; left: 0; top: 44px; bottom: 16px; width: 5px; cursor: ew-resize; z-index: 20; }
+
+    .win-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Floating Capsule Pills & Controls */
+    .lg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--lg-border);
+      background: var(--lg-pill-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, filter 0.14s ease;
+    }
+    .lg-pill:hover { background: var(--surface-active); }
+    .lg-pill.primary { background: var(--accent); border-color: transparent; color: #fff; font-weight: 600; }
+    .lg-pill.primary:hover { filter: brightness(1.08); }
+    .lg-input {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--lg-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    .lg-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .seg-capsule {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--lg-divider);
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--lg-pill-bg-solid);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .role-owner   { background: rgba(10, 132, 255, 0.2); color: #70baff; border: 1px solid rgba(10,132,255,0.3); }
+    .role-member  { background: rgba(191, 90, 242, 0.22); color: #dca6ff; border: 1px solid rgba(191,90,242,0.32); }
+    .role-org     { background: rgba(99, 102, 241, 0.24); color: #b4beff; border: 1px solid rgba(99,102,241,0.34); }
+    .role-contrib { background: rgba(48, 209, 88, 0.2); color: #72e894; border: 1px solid rgba(48,209,88,0.3); }
+    .role-fork    { background: rgba(255, 159, 10, 0.2); color: #ffc56b; border: 1px solid rgba(255,159,10,0.3); }
+    .lang-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+
+    /* Custom Scrollbars */
+    .scroll-area { overflow: auto; }
+    .scroll-area::-webkit-scrollbar { width: 7px; height: 7px; }
+    .scroll-area::-webkit-scrollbar-track { background: transparent; }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(142, 142, 147, 0.36);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* ============================================================
+       FINDER (Floating Inset Sidebar + Icons / List / Miller Columns)
+       ============================================================ */
+    .finder-shell { display: flex; flex: 1; min-height: 0; gap: 10px; padding: 0 10px 10px; }
+    .lg-sidebar {
+      width: 196px;
+      border-radius: 16px;
+      background: var(--lg-sidebar-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--lg-divider);
+      padding: 10px 8px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .sb-section {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      padding: 8px 9px 3px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sb-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sb-item:hover { background: var(--surface-hover); }
+    .sb-item.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .sb-left { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; }
+    .sb-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sb-count { font-size: 10.5px; color: var(--text-tertiary); }
+
+    .finder-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--lg-divider);
+      overflow: hidden;
+    }
+    .finder-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--lg-divider);
+      flex-wrap: wrap;
+    }
+    .finder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 10px;
+      padding: 14px;
+      align-content: start;
+    }
+    .repo-card {
+      padding: 11px 8px;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+      transition: background 0.14s ease;
+    }
+    .repo-card:hover { background: var(--surface-hover); }
+    .repo-card.selected { background: var(--accent-soft); border-color: var(--accent); }
+    .repo-name { font-size: 12px; font-weight: 600; word-break: break-word; line-height: 1.25; }
+    .repo-sub { font-size: 10.5px; color: var(--text-secondary); }
+
+    .finder-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .finder-table th {
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--lg-divider);
+      position: sticky;
+      top: 0;
+      background: var(--lg-win-bg-solid);
+      z-index: 2;
+    }
+    .finder-table td { padding: 7px 12px; border-bottom: 1px solid var(--lg-divider); cursor: pointer; }
+    .finder-table tr:hover td { background: var(--surface-hover); }
+    .finder-table tr.selected td { background: var(--accent-soft); }
+
+    /* Miller Columns View */
+    .miller-wrap { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+    .miller-col {
+      width: 225px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--lg-divider);
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .miller-item {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .miller-item:hover { background: var(--surface-hover); }
+    .miller-item.selected { background: var(--accent); color: #fff; font-weight: 500; }
+    .miller-inspector { flex: 1; min-width: 0; overflow-y: auto; padding: 16px 18px; }
+
+    .finder-status {
+      height: 26px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--lg-divider);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       FLOATING LIQUID GLASS DOCK
+       ============================================================ */
+    #dockWrapper {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 4600;
+      padding: 0 10px;
+    }
+    #dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      padding: 7px 11px 8px;
+      border-radius: 26px;
+      background: var(--lg-dock-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+      box-shadow: var(--lg-shadow-float);
+      max-width: 100%;
+    }
+    .dock-item {
+      position: relative;
+      width: var(--dock-size, 48px);
+      height: var(--dock-size, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      transform-origin: bottom center;
+      transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .dock-item svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.32)); }
+    .dock-tooltip {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--lg-menu-bg);
+      border: 1px solid var(--lg-border);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      box-shadow: var(--lg-shadow-float);
+    }
+    .dock-item:hover .dock-tooltip { opacity: 1; }
+    .dock-dot {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: var(--text-primary);
+      opacity: 0;
+    }
+    .dock-item.open .dock-dot { opacity: 0.9; }
+    .dock-sep { width: 1px; height: 34px; background: var(--lg-border); align-self: center; margin: 0 3px; flex-shrink: 0; }
+
+    /* Repositories Stack Popover above Dock */
+    #repoStackPopover {
+      position: fixed;
+      bottom: 84px;
+      right: 50%;
+      transform: translateX(calc(50% + 160px));
+      width: min(360px, calc(100vw - 24px));
+      max-height: 400px;
+      padding: 12px;
+      border-radius: 22px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+      box-shadow: var(--lg-shadow-float);
+      z-index: 6400;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #repoStackPopover.open { display: flex; }
+
+    /* ============================================================
+       TERMINAL & MARKDOWN
+       ============================================================ */
+    .term-body {
+      flex: 1;
+      background: rgba(8, 10, 16, 0.78);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      overflow-y: auto;
+      cursor: text;
+    }
+    .term-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 2px; }
+    .term-prompt { color: #34d399; font-weight: 600; }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      background: rgba(8, 10, 16, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    #termInput { flex: 1; background: transparent; border: none; outline: none; color: #f8fafc; font-family: inherit; font-size: inherit; caret-color: #34d399; }
+
+    .md-view { line-height: 1.65; font-size: 13px; color: var(--text-primary); }
+    .md-view h1 { font-size: 20px; font-weight: 700; margin: 10px 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--lg-divider); }
+    .md-view h2 { font-size: 16px; font-weight: 700; margin: 14px 0 6px; }
+    .md-view h3 { font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+    .md-view p { margin: 6px 0; }
+    .md-view a { color: var(--accent-text); text-decoration: none; }
+    .md-view a:hover { text-decoration: underline; }
+    .md-view ul { padding-left: 20px; margin: 6px 0; }
+    .md-view code { font-family: var(--font-mono); font-size: 11.5px; padding: 1px 5px; border-radius: 5px; background: var(--input-bg); }
+    .md-view pre { background: rgba(8, 10, 16, 0.72); color: #e2e8f0; padding: 10px 12px; border-radius: 10px; overflow-x: auto; margin: 8px 0; border: 1px solid var(--lg-divider); }
+    .md-view pre code { background: transparent; padding: 0; color: inherit; }
+    .md-view img { max-width: 100%; border-radius: 8px; margin: 6px 0; }
+
+    /* ============================================================
+       SPOTLIGHT (Unified Tahoe 26), APPS GRID, QUICK LOOK, LOCK SCREEN
+       ============================================================ */
+    #spotlightOverlay, #quickLookOverlay, #launchpadOverlay, #contextMenu { display: none; position: fixed; }
+    #spotlightOverlay.open {
+      display: flex;
+      inset: 0;
+      z-index: 7500;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14vh;
+      background: rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(6px);
+    }
+    #spotlightBox {
+      width: min(620px, calc(100vw - 24px));
+      border-radius: 24px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(36px) saturate(195%);
+      box-shadow: 0 34px 96px rgba(0, 0, 0, 0.56);
+      overflow: hidden;
+    }
+    #spotlightInput { width: 100%; padding: 15px 16px; border: none; background: transparent; color: var(--text-primary); font-size: 18px; outline: none; }
+    .sp-filters { display: flex; gap: 6px; padding: 0 14px 10px; flex-wrap: wrap; }
+    .sp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+    .sp-row.active, .sp-row:hover { background: var(--accent); color: #fff; }
+
+    #quickLookOverlay.open {
+      display: flex;
+      inset: 0;
+      z-index: 7200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(8px);
+    }
+    #quickLookBox {
+      width: min(640px, calc(100vw - 24px));
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(36px) saturate(190%);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    #launchpadOverlay.open {
+      display: flex;
+      inset: 0;
+      z-index: 7100;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 24px 108px;
+      background: rgba(10, 14, 26, 0.58);
+      backdrop-filter: blur(38px) saturate(165%);
+      overflow-y: auto;
+    }
+    .lp-grid { width: min(880px, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 22px 16px; margin-top: 28px; }
+    .lp-item { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; color: #fff; font-size: 12px; text-align: center; transition: transform 0.14s ease; }
+    .lp-item:hover { transform: scale(1.08); }
+
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 86px 24px 54px;
+      background: rgba(6, 10, 22, 0.48);
+      backdrop-filter: blur(34px) saturate(160%);
+      color: #fff;
+      text-align: center;
+    }
+    #lockScreen.open { display: flex; }
+
+    #sleepScreen { position: fixed; inset: 0; z-index: 9600; background: #000; display: none; cursor: pointer; }
+    #sleepScreen.open { display: block; }
+
+    #contextMenu.open {
+      display: flex;
+      flex-direction: column;
+      min-width: 204px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--lg-menu-bg);
+      backdrop-filter: blur(30px) saturate(185%);
+      box-shadow: var(--lg-shadow-float);
+      z-index: 8000;
+    }
+
+    #apiErrorModal {
+      position: fixed;
+      inset: 0;
+      z-index: 8500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+    }
+    #apiErrorModal.open { display: flex; }
+
+    #toast {
+      position: fixed;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--lg-menu-bg);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow-float);
+      font-size: 12px;
+      font-weight: 500;
+      z-index: 9200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 767px) {
+      .mb-hide-mobile { display: none !important; }
+      .mac-window {
+        width: calc(100vw - 12px) !important;
+        height: calc(100dvh - 114px) !important;
+        left: 6px !important;
+        top: 34px !important;
+        border-radius: 20px;
+      }
+      .lg-sidebar { display: none; }
+      .miller-col { width: 160px; }
+      #dock { gap: 4px; padding: 6px 8px; overflow-x: auto; }
+      .dock-item { width: 42px; height: 42px; }
+      #repoStackPopover { right: 12px; transform: none; }
+    }
+  </style>
 </head>
 <body>
 
-<header class="bar">
-  <a class="seal" href="#top" aria-label="9Evz, back to top" lang="ja">九</a>
-  <nav aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#focus">Focus</a>
-    <a href="#stack">Stack</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="wallet" href="https://wa.me/6289509901360" target="_blank" rel="noopener">Contact via WhatsApp</a>
-</header>
+  <!-- Hidden SVG optical refraction filter placeholder (kept subtle for backgrounds only) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="tahoe-glass-refract" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
-<canvas id="scene" aria-hidden="true"></canvas>
+  <!-- Flowing Abstract Glass Lake Tahoe Wallpaper -->
+  <div id="wallpaper" class="animate" data-wp="tahoe-twilight">
+    <svg class="wp-waves wp-wave-1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gw1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(125,211,252,0.28)"/>
+          <stop offset="50%" stop-color="rgba(56,189,248,0.12)"/>
+          <stop offset="100%" stop-color="rgba(129,140,248,0.24)"/>
+        </linearGradient>
+      </defs>
+      <path d="M-120,260 C240,120 480,460 880,300 C1180,180 1320,340 1560,240 L1560,960 L-120,960 Z" fill="url(#gw1)"/>
+    </svg>
+    <svg class="wp-waves wp-wave-2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gw2" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.14)"/>
+          <stop offset="55%" stop-color="rgba(34,211,238,0.1)"/>
+          <stop offset="100%" stop-color="rgba(99,102,241,0.18)"/>
+        </linearGradient>
+      </defs>
+      <path d="M-100,520 C300,360 560,690 960,480 C1220,350 1360,510 1560,410 L1560,960 L-100,960 Z" fill="url(#gw2)"/>
+    </svg>
+  </div>
+  <div id="brightnessOverlay"></div>
 
-<main id="top">
-  <section class="hero" id="hero">
-    <div class="hero-inner">
-      <h1>Ahmad Husain<br>Ardiansyah</h1>
-      <p class="handle">9Evz</p>
-      <p class="lead">QA engineer and full-stack developer. I build healthcare software that is tested, secure, and calm to use, and I am learning to write smart contracts.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Get in touch</a>
-        <a class="link" href="https://github.com/9Evz" rel="noopener">GitHub profile</a>
-      </div>
+  <!-- 100% TRANSPARENT TOP MENU BAR (Signature macOS Tahoe 26) -->
+  <header id="menubar">
+    <div class="mb-group">
+      <button class="mb-item" data-menu="apple" aria-label="Apple menu">
+        <svg width="13" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
+        </svg>
+      </button>
+      <button id="activeAppLabel" class="mb-item active-app" data-menu="apple">Finder</button>
+      <button class="mb-item mb-hide-mobile" data-menu="file">File</button>
+      <button class="mb-item mb-hide-mobile" data-menu="edit">Edit</button>
+      <button class="mb-item mb-hide-mobile" data-menu="view">View</button>
+      <button class="mb-item mb-hide-mobile" data-menu="go">Go</button>
+      <button class="mb-item mb-hide-mobile" data-menu="window">Window</button>
+      <button class="mb-item mb-hide-mobile" data-menu="help">Help</button>
     </div>
-    <span class="vertical" lang="ja" aria-hidden="true">静寂</span>
-    <span class="hint">Drag to turn the gate</span>
-  </section>
 
-  <section class="section translucent about" id="about">
-    <div class="wrap">
-      <h2>About <span lang="ja">概要</span></h2>
-      <div>
-        <p>I work between quality assurance and full-stack development, so I care about how software is built and how it breaks.</p>
-        <p>Most of my work is for the medical and healthcare sector, where a wrong value or a slow screen costs someone real time. I like clear interfaces, careful backend logic, and testing that catches problems before users do.</p>
-      </div>
+    <div class="mb-group">
+      <button id="syncIconBtn" class="mb-icon-btn" onclick="syncAllGitHub(true)" title="Sync GitHub API">
+        <svg id="syncSpinner" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </button>
+      <button class="mb-icon-btn mb-hide-mobile" data-menu="wifi" title="GitHub API Network">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+        </svg>
+      </button>
+      <button id="batteryBtn" class="mb-icon-btn mb-hide-mobile" title="Battery 100%">
+        <svg width="21" height="12" viewBox="0 0 26 14" fill="none">
+          <rect x="1" y="1" width="21" height="12" rx="3" stroke="currentColor" stroke-width="1.6" opacity="0.9"/>
+          <rect id="batteryFill" x="3" y="3" width="17" height="8" rx="1.5" fill="currentColor"/>
+          <path d="M24 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+      </button>
+      <button class="mb-icon-btn" onclick="openSpotlight()" title="Spotlight (⌘K)">
+        <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+      <button id="ccBtn" class="mb-icon-btn" title="Control Center">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="5" width="18" height="5.5" rx="2.75"/><circle cx="8" cy="7.75" r="2.2" fill="currentColor"/>
+          <rect x="3" y="13.5" width="18" height="5.5" rx="2.75"/><circle cx="16" cy="16.25" r="2.2" fill="currentColor"/>
+        </svg>
+      </button>
+      <span id="liveClock" title="Notification Center">Jum 1 Jan  19.40</span>
     </div>
-  </section>
+  </header>
 
-  <section class="section" id="focus">
-    <div class="wrap">
-      <h2>Focus <span lang="ja">専門</span></h2>
-      <ul class="rows">
-        <li><h3>Electronic medical records</h3><p>Patient records and clinical workflows that staff can use quickly.</p></li>
-        <li><h3>Hospital management systems</h3><p>Connected systems for the daily operation of a hospital.</p></li>
-        <li><h3>Digital signatures (TTE)</h3><p>Secure backend logic and integration of electronic signatures.</p></li>
-        <li><h3>Quality assurance</h3><p>Test planning and review that find defects early.</p></li>
-        <li><h3>Web3</h3><p>Learning Solidity and smart contracts on Ethereum.</p></li>
-      </ul>
-    </div>
-  </section>
+  <!-- Dropdown Menus -->
+  <div id="menu-apple" class="mac-menu lg-rim" style="left:10px"></div>
+  <div id="menu-file" class="mac-menu lg-rim" style="left:110px"></div>
+  <div id="menu-edit" class="mac-menu lg-rim" style="left:156px"></div>
+  <div id="menu-view" class="mac-menu lg-rim" style="left:202px"></div>
+  <div id="menu-go" class="mac-menu lg-rim" style="left:254px"></div>
+  <div id="menu-window" class="mac-menu lg-rim" style="left:296px"></div>
+  <div id="menu-help" class="mac-menu lg-rim" style="left:364px"></div>
+  <div id="menu-wifi" class="mac-menu lg-rim" style="right:140px;min-width:260px"></div>
 
-  <section class="section" id="stack">
-    <div class="wrap">
-      <h2>Stack <span lang="ja">技術</span></h2>
-      <dl class="stack">
-        <div><dt>Languages</dt><dd>PHP, JavaScript, C#, HTML, CSS</dd></div>
-        <div><dt>Frameworks</dt><dd>Laravel, .NET, Vue</dd></div>
-        <div><dt>Databases</dt><dd>MySQL, SQL Server</dd></div>
-        <div><dt>Tools</dt><dd>Git, GitHub, VS Code, n8n</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="wrap">
-      <h2>Contact <span lang="ja">連絡</span></h2>
-      <div>
-        <p class="big">Building healthcare software, improving quality, or exploring Ethereum? Let's talk.</p>
-        <div class="actions">
-          <a class="btn" href="https://wa.me/6289509901360" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="link" href="https://github.com/9Evz" rel="noopener">GitHub profile</a>
+  <!-- Control Center (Liquid Glass) -->
+  <div id="controlCenter" class="lg-rim">
+    <div class="cc-grid">
+      <div class="cc-card">
+        <div class="cc-toggle" onclick="syncAllGitHub(true)">
+          <div class="cc-circle on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+          <div><div style="font-weight:600;font-size:12px">GitHub API</div><div id="ccSyncLabel" style="font-size:10.5px;color:var(--text-secondary)">Syncing…</div></div>
+        </div>
+        <div class="cc-toggle" onclick="toggleTheme()">
+          <div class="cc-circle" id="ccThemeCircle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+          <div><div style="font-weight:600;font-size:12px">Appearance</div><div id="ccThemeLabel" style="font-size:10.5px;color:var(--text-secondary)">Dark</div></div>
         </div>
       </div>
+      <div class="cc-card" style="display:flex;flex-direction:column;justify-content:center;gap:6px">
+        <div style="font-size:10.5px;color:var(--text-tertiary);font-weight:600">GLASS STYLE</div>
+        <div class="seg-capsule" style="width:100%">
+          <button class="seg-btn" style="flex:1" id="ccGlassClear" onclick="setGlass('clear')">Clear</button>
+          <button class="seg-btn" style="flex:1" id="ccGlassTinted" onclick="setGlass('tinted')">Tinted</button>
+        </div>
+        <button class="lg-pill" style="width:100%;justify-content:center;padding:4px 8px;font-size:11.5px" onclick="lockScreen();closeMenus()">Lock Screen</button>
+      </div>
     </div>
-  </section>
-</main>
 
-<footer>
-  <span class="seal" lang="ja" aria-hidden="true">九</span>
-  <span>&copy; 2026 Ahmad Husain Ardiansyah</span>
-  <span class="clock" id="clock"></span>
-</footer>
+    <div class="cc-card">
+      <div style="font-size:10.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:6px">ICON STYLE</div>
+      <div class="seg-capsule" style="width:100%">
+        <button class="seg-btn" style="flex:1" data-icon-opt="default" onclick="setIconStyle('default')">Default</button>
+        <button class="seg-btn" style="flex:1" data-icon-opt="dark" onclick="setIconStyle('dark')">Dark</button>
+        <button class="seg-btn" style="flex:1" data-icon-opt="clear" onclick="setIconStyle('clear')">Clear</button>
+        <button class="seg-btn" style="flex:1" data-icon-opt="tinted" onclick="setIconStyle('tinted')">Tinted</button>
+      </div>
+    </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-/* Local time in Jakarta */
-(function () {
-  var clock = document.getElementById('clock');
-  var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' });
-  function tick() { clock.textContent = 'Jakarta ' + fmt.format(new Date()) + ' WIB'; }
-  tick(); setInterval(tick, 30000);
-})();
+    <div class="cc-card">
+      <div style="font-size:11px;font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between">
+        <span>Display Brightness</span><span id="brightnessVal">100%</span>
+      </div>
+      <input class="cc-slider" type="range" min="35" max="100" value="100" oninput="setBrightness(this.value)" />
+    </div>
 
-/* Scene: a wireframe torii gate over a ring of linked blocks. */
-(function () {
-  if (typeof THREE === 'undefined') { document.body.classList.add('no-webgl'); return; }
-  var canvas = document.getElementById('scene');
-  var hero = document.getElementById('hero');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
-  catch (e) { document.body.classList.add('no-webgl'); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    <div class="cc-card">
+      <div style="font-size:10.5px;color:var(--text-tertiary);font-weight:600;margin-bottom:6px">WALLPAPER</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+        <button class="lg-pill" style="padding:4px 0;justify-content:center;font-size:10.5px" onclick="setWallpaper('tahoe-twilight')">Twilight</button>
+        <button class="lg-pill" style="padding:4px 0;justify-content:center;font-size:10.5px" onclick="setWallpaper('tahoe-day')">Day</button>
+        <button class="lg-pill" style="padding:4px 0;justify-content:center;font-size:10.5px" onclick="setWallpaper('obsidian')">Obsidian</button>
+        <button class="lg-pill" style="padding:4px 0;justify-content:center;font-size:10.5px" onclick="setWallpaper('sequoia-dusk')">Dusk</button>
+      </div>
+    </div>
+  </div>
 
-  var RED = 0xE34234, PAPER = 0xE8E4DC, INK = 0x0B0B0C;
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  var world = new THREE.Group();
-  scene.add(world);
+  <!-- Notification Center Popover (Calendar + GitHub Stats & Recent Events) -->
+  <div id="notifCenter" class="lg-rim"></div>
 
-  /* gate */
-  var gate = new THREE.Group();
-  world.add(gate);
-  var fill = new THREE.MeshBasicMaterial({ color: INK, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  var redLine = new THREE.LineBasicMaterial({ color: RED });
-  function part(w, h, d, x, y) {
-    var g = new THREE.BoxGeometry(w, h, d);
-    var grp = new THREE.Group();
-    grp.add(new THREE.Mesh(g, fill), new THREE.LineSegments(new THREE.EdgesGeometry(g), redLine));
-    grp.position.set(x, y, 0);
-    gate.add(grp);
-  }
-  part(0.34, 4.2, 0.34, -1.7, 2.1);
-  part(0.34, 4.2, 0.34, 1.7, 2.1);
-  part(0.56, 0.16, 0.56, -1.7, 0.08);
-  part(0.56, 0.16, 0.56, 1.7, 0.08);
-  part(4.0, 0.16, 0.2, 0, 3.2);
-  part(0.16, 0.9, 0.16, 0, 3.75);
-  part(4.6, 0.2, 0.3, 0, 4.3);
-  part(5.6, 0.3, 0.5, 0, 4.55);
-  part(0.5, 0.3, 0.5, -2.95, 4.72);
-  part(0.5, 0.3, 0.5, 2.95, 4.72);
+  <!-- Desktop Workspace -->
+  <main id="desktop">
+    <div id="desktopIcons"></div>
+    <div id="windowsLayer"></div>
+  </main>
 
-  /* chain of blocks */
-  var chain = new THREE.Group();
-  chain.position.y = 0.55;
-  world.add(chain);
-  var N = 8, R = 4.3, blocks = [], ringPts = [];
-  var cubeGeo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
-  var cubeEdges = new THREE.EdgesGeometry(cubeGeo);
-  var paperLine = new THREE.LineBasicMaterial({ color: PAPER, transparent: true, opacity: 0.8 });
-  for (var i = 0; i < N; i++) {
-    var a = (i / N) * Math.PI * 2;
-    var cube = new THREE.Group();
-    cube.add(new THREE.Mesh(cubeGeo, fill), new THREE.LineSegments(cubeEdges, paperLine));
-    cube.position.set(Math.cos(a) * R, 0, Math.sin(a) * R);
-    chain.add(cube);
-    blocks.push(cube);
-    ringPts.push(cube.position.clone());
-  }
-  chain.add(new THREE.LineLoop(
-    new THREE.BufferGeometry().setFromPoints(ringPts),
-    new THREE.LineBasicMaterial({ color: PAPER, transparent: true, opacity: 0.22 })
-  ));
+  <!-- Repositories Stack Popover above Dock -->
+  <div id="repoStackPopover" class="lg-rim"></div>
 
-  /* drifting ink dust */
-  var COUNT = 240, pos = new Float32Array(COUNT * 3);
-  for (var p = 0; p < COUNT; p++) {
-    pos[p * 3] = (Math.random() - 0.5) * 14;
-    pos[p * 3 + 1] = Math.random() * 7;
-    pos[p * 3 + 2] = (Math.random() - 0.5) * 10;
-  }
-  var dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: PAPER, size: 0.035, transparent: true, opacity: 0.45 }));
-  world.add(dust);
+  <!-- Floating Liquid Glass Dock -->
+  <div id="dockWrapper">
+    <nav id="dock" class="lg-rim" aria-label="Dock"></nav>
+  </div>
 
-  /* layout */
-  var maxOpacity = 1;
-  function resize() {
-    var w = window.innerWidth, h = window.innerHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    var wide = w > 820;
-    camera.position.set(0, 2.6, wide ? 12 : 19);
-    camera.lookAt(0, wide ? 2.1 : -0.2, 0);
-    world.position.x = wide ? 2.6 : 0;
-    world.scale.setScalar(wide ? 1 : 0.85);
-    maxOpacity = wide ? 1 : 0.6;
-    canvas.style.opacity = String(maxOpacity);
-    camera.updateProjectionMatrix();
-    if (reduce) render();
-  }
-  window.addEventListener('resize', resize);
-  resize();
+  <!-- Unified Tahoe 26 Spotlight Search -->
+  <div id="spotlightOverlay" onclick="if(event.target===this) closeSpotlight()">
+    <div id="spotlightBox" class="lg-rim">
+      <div style="display:flex;align-items:center;padding-left:16px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.65"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="spotlightInput" type="text" placeholder="Spotlight Search — apps, owned & contributed repos…" autocomplete="off" />
+      </div>
+      <div class="sp-filters" id="spFilters"></div>
+      <div id="spotlightResults" class="scroll-area" style="max-height:360px;border-top:1px solid var(--lg-divider);padding:6px"></div>
+    </div>
+  </div>
 
-  /* interaction */
-  var targetYaw = 0, targetPitch = 0, dragYaw = 0, vel = 0, dragging = false, lastX = 0;
-  hero.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('a, button')) return;
-    dragging = true; lastX = e.clientX; hero.classList.add('dragging');
-  });
-  window.addEventListener('pointerup', function () { dragging = false; hero.classList.remove('dragging'); });
-  window.addEventListener('pointercancel', function () { dragging = false; hero.classList.remove('dragging'); });
-  window.addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'mouse') {
-      targetYaw = (e.clientX / window.innerWidth - 0.5) * 0.7;
-      targetPitch = (e.clientY / window.innerHeight - 0.5) * 0.15;
+  <!-- Quick Look Modal -->
+  <div id="quickLookOverlay" onclick="if(event.target===this) closeQuickLook()">
+    <div id="quickLookBox" class="lg-rim"></div>
+  </div>
+
+  <!-- Launchpad (Apps Grid) -->
+  <div id="launchpadOverlay" onclick="if(event.target===this) closeLaunchpad()">
+    <input id="launchpadSearch" class="lg-input" style="width:min(320px,90%);text-align:center;padding:8px 14px;background:rgba(255,255,255,0.16);color:#fff" placeholder="Search apps & repositories…" oninput="renderLaunchpad(this.value)" />
+    <div id="launchpadGrid" class="lp-grid"></div>
+  </div>
+
+  <!-- Desktop Right-Click Context Menu -->
+  <div id="contextMenu" class="lg-rim"></div>
+
+  <!-- API Error Modal (Zero dummy data fallback) -->
+  <div id="apiErrorModal">
+    <div class="lg-rim" style="width:min(420px,100%);padding:22px;border-radius:22px;background:var(--lg-menu-bg);backdrop-filter:blur(32px);box-shadow:var(--lg-shadow-float);text-align:center;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:17px;font-weight:700">GitHub API Unavailable</div>
+      <p id="apiErrorText" style="font-size:12.5px;color:var(--text-secondary);line-height:1.5"></p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="lg-pill primary" onclick="document.getElementById('apiErrorModal').classList.remove('open');syncAllGitHub(true)">Retry Sync</button>
+        <button class="lg-pill" onclick="document.getElementById('apiErrorModal').classList.remove('open');openApp('settings')">System Settings…</button>
+        <a href="https://github.com/9Evz" target="_blank" rel="noopener" class="lg-pill">Open GitHub</a>
+        <button class="lg-pill" onclick="document.getElementById('apiErrorModal').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen" onclick="unlockScreen()">
+    <div>
+      <div id="lockDate" style="font-size:20px;font-weight:500;opacity:0.9">Jumat, 1 Januari</div>
+      <div id="lockTime" style="font-size:90px;font-weight:200;letter-spacing:-0.03em;line-height:1;text-shadow:0 8px 36px rgba(0,0,0,0.35)">19:40</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <img id="lockAvatar" alt="9Evz" style="width:74px;height:74px;border-radius:999px;border:2px solid rgba(255,255,255,0.6);background:#1e293b;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.4)" />
+      <div id="lockName" style="font-size:16px;font-weight:600">9Evz</div>
+      <div class="lg-pill" style="background:rgba(255,255,255,0.16);color:#fff">Click anywhere or press Enter to unlock</div>
+    </div>
+  </div>
+
+  <!-- Sleep Overlay -->
+  <div id="sleepScreen" onclick="this.classList.remove('open')"></div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script>
+    /* ============================================================
+       CONFIGURATION & REAL GITHUB DATA ENGINE
+       ============================================================ */
+    const GITHUB_USERNAME = '9Evz';
+    const API_BASE = 'https://api.github.com';
+    const CACHE_TTL_MS = 15 * 60 * 1000;
+
+    const LANG_COLORS = {
+      JavaScript:'#f1e05a', TypeScript:'#3178c6', Python:'#3572A5', HTML:'#e34c26',
+      CSS:'#563d7c', Vue:'#41b883', PHP:'#4F5D95', 'C#':'#178600', 'C++':'#f34b7d',
+      C:'#555555', Java:'#b07219', Go:'#00ADD8', Rust:'#dea584', Kotlin:'#A97BFF',
+      Swift:'#F05138', Ruby:'#701516', Shell:'#89e051', Dart:'#00B4AB', SQL:'#e38c00',
+      Blade:'#f7523f', SCSS:'#c6538c', 'Visual Basic .NET':'#945db7', Lua:'#000080'
+    };
+
+    const state = {
+      user: GITHUB_USERNAME,
+      token: localStorage.getItem('tahoe_gh_token') || '',
+      extraRepos: localStorage.getItem('tahoe_extra_repos') || '',
+
+      theme: localStorage.getItem('tahoe_theme') || 'dark',
+      glass: localStorage.getItem('tahoe_glass') || 'clear',
+      iconStyle: localStorage.getItem('tahoe_icons') || 'default',
+      accent: localStorage.getItem('tahoe_accent') || 'blue',
+      wallpaper: localStorage.getItem('tahoe_wp') || 'tahoe-twilight',
+      wpAnimate: localStorage.getItem('tahoe_wp_anim') !== 'false',
+      dockSize: Number(localStorage.getItem('tahoe_dock_size') || 48),
+      dockMag: localStorage.getItem('tahoe_dock_mag') !== 'false',
+
+      profile: null,
+      repoMap: {},       // key: lower(full_name) -> enriched repo object
+      orgs: [],          // orgs array from /users/{u}/orgs
+      starred: [],       // starred repos
+      events: [],        // public events
+      profileReadme: null,
+      readmeCache: {},   // key: lower(full_name) -> markdown string
+
+      rateLimit: { remaining: '—', limit: '—', reset: null },
+      lastSync: null,
+      syncStatus: 'idle', // idle | loading | live | cached | error
+      syncError: null,
+
+      // Window manager
+      zTop: 100,
+      activeApp: 'finder',
+      windows: {},
+
+      // App states
+      finder: {
+        filter: 'all', // all | owned | contributed | orgs | starred | demo | recent | role:owner|member|org|contrib|fork | lang:<name>
+        view: 'icons', // icons | list | columns
+        sort: 'updated',
+        search: '',
+        selectedKey: null,
+        history: ['all'],
+        histIdx: 0
+      },
+      safariTab: 'profile', // profile | contributed | activity | orgs
+      activityTab: 'languages', // languages | contributions | events | api
+      settingsTab: 'appearance', // appearance | wallpaper | dock | sync
+      textEditTarget: null, // full_name or null for profile README
+      textEditRaw: false,
+      spFilter: 'all',
+
+      // Terminal
+      termHistory: [],
+      termHistIdx: -1
+    };
+
+    /* ============================================================
+       DETAILED SQUIRCLE SVG ICONS (macOS Tahoe 26)
+       ============================================================ */
+    const ICONS = {
+      finder: `<svg class="app-icon-svg" viewBox="0 0 64 64"><defs><linearGradient id="tf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#0a7aff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tf1)"/><path d="M33 2h14a15 15 0 0 1 15 15v30a15 15 0 0 1-15 15H33V2z" fill="#eef4fc"/><path d="M33 2c-4 14-6 23-6 28h7c0 9-1 18 0 32h13a15 15 0 0 0 15-15V17A15 15 0 0 0 47 2H33z" fill="#f7faff"/><rect x="18" y="21" width="3.8" height="7.5" rx="1.9" fill="#182235"/><rect x="42" y="21" width="3.8" height="7.5" rx="1.9" fill="#182235"/><path d="M16 40c5 8 27 8 32 0" fill="none" stroke="#182235" stroke-width="3" stroke-linecap="round"/></svg>`,
+      launchpad: `<svg class="app-icon-svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="#1b2133"/><rect x="12" y="12" width="11" height="11" rx="3.2" fill="#ff5f57"/><rect x="26.5" y="12" width="11" height="11" rx="3.2" fill="#febc2e"/><rect x="41" y="12" width="11" height="11" rx="3.2" fill="#28c840"/><rect x="12" y="26.5" width="11" height="11" rx="3.2" fill="#0a84ff"/><rect x="26.5" y="26.5" width="11" height="11" rx="3.2" fill="#bf5af2"/><rect x="41" y="26.5" width="11" height="11" rx="3.2" fill="#64d2ff"/><rect x="12" y="41" width="11" height="11" rx="3.2" fill="#ff9f0a"/><rect x="26.5" y="41" width="11" height="11" rx="3.2" fill="#ff375f"/><rect x="41" y="41" width="11" height="11" rx="3.2" fill="#30d158"/></svg>`,
+      safari: `<svg class="app-icon-svg" viewBox="0 0 64 64"><defs><linearGradient id="ts1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="#f8fbff"/><circle cx="32" cy="32" r="24" fill="url(#ts1)"/><polygon points="32,32 25,25 47,17" fill="#ff453a"/><polygon points="32,32 39,39 17,47" fill="#ffffff"/><circle cx="32" cy="32" r="2.2" fill="#1e293b"/></svg>`,
+      terminal: `<svg class="app-icon-svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2b3140"/><rect x="6" y="6" width="52" height="52" rx="11.5" fill="#0c0f16"/><path d="M18 24l9 8-9 8" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="31" y1="40" x2="43" y2="40" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+      textedit: `<svg class="app-icon-svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="#f8fafc"/><rect x="13" y="15" width="38" height="3" rx="1.5" fill="#64748b"/><rect x="13" y="24" width="32" height="3" rx="1.5" fill="#cbd5e1"/><rect x="13" y="33" width="38" height="3" rx="1.5" fill="#cbd5e1"/><rect x="13" y="42" width="24" height="3" rx="1.5" fill="#cbd5e1"/><path d="M38 45l13-13 5 5-13 13-6 1z" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/></svg>`,
+      activity: `<svg class="app-icon-svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="#0f172a"/><rect x="7" y="7" width="50" height="50" rx="11" fill="#080c14" stroke="#233044"/><polyline points="11,34 21,34 26,17 33,47 39,28 43,34 53,34" fill="none" stroke="#30d158" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      settings: `<svg class="app-icon-svg" viewBox="0 0 64 64"><defs><linearGradient id="tset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tset)"/><circle cx="32" cy="32" r="16" fill="none" stroke="#1e293b" stroke-width="7" stroke-dasharray="6 4.4"/><circle cx="32" cy="32" r="9" fill="#334155"/><circle cx="32" cy="32" r="4.5" fill="#cbd5e1"/></svg>`,
+      stack: `<svg class="app-icon-svg" viewBox="0 0 64 56"><defs><linearGradient id="stk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cd4ff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><path d="M4 11a5 5 0 0 1 5-5h14l5 6h27a5 5 0 0 1 5 5v29a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V11z" fill="#1769b8"/><rect x="4" y="15" width="56" height="36" rx="6" fill="url(#stk)"/><path d="M26 30l-5 4 5 4M38 30l5 4-5 4M34 27l-4 14" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      trash: `<svg class="app-icon-svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.38)"/><path d="M18 19h28l-3 32H21L18 19z" fill="rgba(255,255,255,0.22)" stroke="#e2e8f0" stroke-width="2"/><path d="M14 19h36" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/><path d="M26 26v18M32 26v18M38 26v18" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round"/></svg>`,
+      docIcon: `<svg class="app-icon-svg" viewBox="0 0 48 56" width="44" height="50"><path d="M4 4a3 3 0 0 1 3-3h24l13 13v38a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4z" fill="#f8fafc" stroke="#cbd5e1"/><path d="M31 1v13h13" fill="#e2e8f0"/><rect x="11" y="22" width="26" height="3" rx="1.5" fill="#64748b"/><rect x="11" y="30" width="22" height="3" rx="1.5" fill="#cbd5e1"/><rect x="11" y="38" width="18" height="3" rx="1.5" fill="#cbd5e1"/></svg>`
+    };
+
+    function folderSvgForRole(role = 'owner', size = 50) {
+      const palettes = {
+        owner:   ['#6bcaff', '#0a84ff', '#165ea8'],
+        member:  ['#d89cff', '#a855f7', '#6b21a8'],
+        org:     ['#9cb4ff', '#6366f1', '#3730a3'],
+        contrib: ['#6ee7a0', '#16a34a', '#166534'],
+        fork:    ['#ffd07a', '#f59e0b', '#b45309']
+      };
+      const [c1, c2, c3] = palettes[role] || palettes.owner;
+      const glyph = role === 'contrib' || role === 'fork'
+        ? `<path d="M26 27v11M38 29v5a4 4 0 0 1-4 4h-4" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="25" r="2.6" fill="rgba(255,255,255,0.7)"/><circle cx="38" cy="27" r="2.6" fill="rgba(255,255,255,0.7)"/><circle cx="26" cy="40" r="2.6" fill="rgba(255,255,255,0.7)"/>`
+        : `<path d="M26 30l-5 4 5 4M38 30l5 4-5 4M34 27l-4 14" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return `<svg class="app-icon-svg" width="${size}" height="${Math.round(size*0.86)}" viewBox="0 0 64 56">
+        <path d="M4 11a5 5 0 0 1 5-5h14l5 6h27a5 5 0 0 1 5 5v29a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V11z" fill="${c3}"/>
+        <rect x="4" y="15" width="56" height="36" rx="6" fill="url(#gf-${role})"/>
+        <defs><linearGradient id="gf-${role}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+        ${glyph}
+      </svg>`;
     }
-    if (dragging) {
-      var dx = e.clientX - lastX; lastX = e.clientX;
-      dragYaw += dx * 0.008; vel = dx * 0.008;
+
+    const APP_DEFS = [
+      { id: 'finder',    title: 'Finder',           icon: ICONS.finder },
+      { id: 'launchpad', title: 'Apps',             icon: ICONS.launchpad, overlay: true },
+      { id: 'safari',    title: 'Safari',           icon: ICONS.safari },
+      { id: 'terminal',  title: 'Terminal',         icon: ICONS.terminal },
+      { id: 'textedit',  title: 'TextEdit',         icon: ICONS.textedit },
+      { id: 'activity',  title: 'Activity Monitor', icon: ICONS.activity },
+      { id: 'settings',  title: 'System Settings',  icon: ICONS.settings },
+      { sep: true },
+      { id: 'stack',     title: 'Repositories',     icon: ICONS.stack, stack: true },
+      { id: 'trash',     title: 'Trash',            icon: ICONS.trash }
+    ];
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    const escHtml = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const fmtSize = (kb = 0) => kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb || 0} KB`;
+    const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString('id-ID', { year:'numeric', month:'short', day:'numeric' }) : '—';
+    const timeAgo = (iso) => {
+      if (!iso) return '—';
+      const sec = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+      if (sec < 60) return `${Math.max(1,sec)}d lalu`;
+      if (sec < 3600) return `${Math.floor(sec/60)}m lalu`;
+      if (sec < 86400) return `${Math.floor(sec/3600)}j lalu`;
+      const d = Math.floor(sec/86400);
+      return d < 30 ? `${d}h lalu` : fmtDate(iso);
+    };
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
     }
-  });
 
-  var start = performance.now();
-  function render() { renderer.render(scene, camera); }
-
-  function frame(now) {
-    var t = (now - start) / 1000;
-    var rise = reduce ? 1 : Math.min(1, t / 1.6);
-    var ease = 1 - Math.pow(1 - rise, 3);
-    gate.scale.y = Math.max(0.001, ease);
-
-    if (!dragging) { dragYaw += vel; vel *= 0.94; }
-    var yaw = targetYaw + dragYaw + Math.sin(t * 0.3) * 0.12;
-    world.rotation.y += (yaw - world.rotation.y) * 0.06;
-    world.rotation.x += (targetPitch - world.rotation.x) * 0.06;
-
-    chain.rotation.y = t * 0.12;
-    for (var b = 0; b < blocks.length; b++) { blocks[b].rotation.y = t * 0.5 + b; blocks[b].rotation.x = t * 0.25; }
-
-    var arr = dustGeo.attributes.position.array;
-    for (var k = 0; k < COUNT; k++) {
-      arr[k * 3 + 1] += 0.004;
-      if (arr[k * 3 + 1] > 7) arr[k * 3 + 1] = 0;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove('show'), 2300);
     }
-    dustGeo.attributes.position.needsUpdate = true;
-    render();
-  }
 
-  if (reduce) { gate.scale.y = 1; render(); return; }
+    function copyText(text, msg = 'Copied to clipboard') {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Copy failed'); }
+      ta.remove();
+    }
 
-  var running = true;
-  function loop(now) {
-    if (running) frame(now);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
+    function renderMarkdown(md = '') {
+      let src = escHtml(md);
+      const blocks = [];
+      src = src.replace(/```([\s\S]*?)```/g, (_, c) => {
+        blocks.push(`<pre><code>${c.replace(/^[a-zA-Z0-9_-]+\n/, '')}</code></pre>`);
+        return `@@BLK${blocks.length - 1}@@`;
+      });
+      src = src.replace(/^### (.+)$/gm, '<h3>$1</h3>')
+               .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+               .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+               .replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g, '<img alt="$1" src="$2" loading="lazy" />')
+               .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+               .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+               .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+               .replace(/`([^`]+)`/g, '<code>$1</code>')
+               .replace(/^- (.+)$/gm, '<li>$1</li>');
+      src = src.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>').replace(/<\/ul>\s*<ul>/g, '');
+      src = src.split(/\n{2,}/).map(p => {
+        const t = p.trim();
+        if (!t || /^<(h[1-3]|ul|pre|img)/.test(t) || t.startsWith('@@BLK')) return t;
+        return `<p>${t.replace(/\n/g, '<br/>')}</p>`;
+      }).join('\n');
+      blocks.forEach((b, i) => { src = src.replace(`@@BLK${i}@@`, b); });
+      return src;
+    }
 
-  /* fade the scene out as the page scrolls, and stop drawing when it is hidden */
-  function onScroll() {
-    var f = Math.min(1, window.scrollY / (window.innerHeight * 0.9));
-    canvas.style.opacity = String(Math.max(0.1, maxOpacity * (1 - f)));
-    running = f < 1.2 || window.scrollY < window.innerHeight * 1.2;
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-</script>
+    function roleBadgeHtml(r) {
+      const labelMap = { owner:'Owner', member:'Member', org:'Org', contrib:'Contrib', fork:'Fork' };
+      const key = r.isFork && r.role === 'owner' ? 'fork' : (r.role || 'owner');
+      return `<span class="role-badge role-${key}">${labelMap[key] || key}</span>`;
+    }
+
+    function getAllRepos() { return Object.values(state.repoMap); }
+    function getOwnedRepos() { return getAllRepos().filter(r => r.role === 'owner'); }
+    function getContributedRepos() { return getAllRepos().filter(r => r.role !== 'owner'); }
+
+    /* ============================================================
+       COMPREHENSIVE GITHUB API AGGREGATOR (Owner + Member + Org + Events + Search PR/Issue/Commit)
+       ============================================================ */
+    function cacheKey() { return `tahoe_gh_cache_v2_${state.user.toLowerCase()}`; }
+
+    function ghHeaders(extra = {}) {
+      const h = { Accept: 'application/vnd.github+json', ...extra };
+      if (state.token) h.Authorization = `Bearer ${state.token}`;
+      return h;
+    }
+
+    function recordRate(res) {
+      const rem = res.headers.get('X-RateLimit-Remaining');
+      const lim = res.headers.get('X-RateLimit-Limit');
+      const rst = res.headers.get('X-RateLimit-Reset');
+      if (rem !== null) state.rateLimit.remaining = rem;
+      if (lim !== null) state.rateLimit.limit = lim;
+      if (rst !== null) state.rateLimit.reset = Number(rst) * 1000;
+    }
+
+    function upsertRepo(fullName, patch) {
+      if (!fullName) return;
+      const key = fullName.toLowerCase();
+      const [owner, name] = fullName.split('/');
+      if (!state.repoMap[key]) {
+        state.repoMap[key] = {
+          full_name: fullName,
+          name: name || fullName,
+          owner: { login: owner || '' },
+          html_url: `https://github.com/${fullName}`,
+          description: '',
+          language: null,
+          stargazers_count: 0,
+          forks_count: 0,
+          open_issues_count: 0,
+          size: 0,
+          topics: [],
+          homepage: '',
+          pushed_at: null,
+          created_at: null,
+          clone_url: `https://github.com/${fullName}.git`,
+          fork: false,
+          isFork: false,
+          role: 'contrib',
+          activity: { pushes: 0, prs: 0, issues: 0, comments: 0, reviews: 0, commits: 0 },
+          hydrated: false
+        };
+      }
+      const target = state.repoMap[key];
+      const priority = { owner: 5, member: 4, org: 3, contrib: 2 };
+      if (patch.role && (priority[patch.role] || 0) > (priority[target.role] || 0)) {
+        target.role = patch.role;
+      }
+      if (patch.activity) {
+        Object.keys(patch.activity).forEach(k => { target.activity[k] = (target.activity[k] || 0) + patch.activity[k]; });
+      }
+      Object.keys(patch).forEach(k => {
+        if (k === 'role' || k === 'activity' || patch[k] === undefined) return;
+        target[k] = patch[k];
+      });
+      if (target.fork) target.isFork = true;
+    }
+
+    function hydrateFromApiRepo(repo, forcedRole) {
+      const isOwner = repo.owner && repo.owner.login.toLowerCase() === state.user.toLowerCase();
+      upsertRepo(repo.full_name, {
+        ...repo,
+        isFork: !!repo.fork,
+        role: forcedRole || (isOwner ? 'owner' : 'member'),
+        hydrated: true
+      });
+    }
+
+    async function syncAllGitHub(force = false) {
+      const spinner = document.getElementById('syncSpinner');
+      if (!force) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey()) || 'null');
+          if (cached && Date.now() - cached.ts < CACHE_TTL_MS && cached.profile) {
+            state.profile = cached.profile;
+            state.repoMap = cached.repoMap || {};
+            state.orgs = cached.orgs || [];
+            state.starred = cached.starred || [];
+            state.events = cached.events || [];
+            state.profileReadme = cached.profileReadme || null;
+            state.lastSync = cached.ts;
+            state.syncStatus = 'cached';
+            onDataUpdated();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      state.syncStatus = 'loading';
+      spinner.classList.add('spinning');
+      updateSyncUI();
+
+      try {
+        // 1. Profile
+        const pRes = await fetch(`${API_BASE}/users/${encodeURIComponent(state.user)}`, { headers: ghHeaders() });
+        recordRate(pRes);
+        if (!pRes.ok) throw new Error(`HTTP ${pRes.status} — Could not fetch profile @${state.user}`);
+        const profile = await pRes.json();
+        state.profile = profile;
+        state.repoMap = {};
+
+        // 2. Owner + Collaborator/Member repos
+        const rRes = await fetch(`${API_BASE}/users/${encodeURIComponent(state.user)}/repos?type=all&sort=pushed&per_page=100`, { headers: ghHeaders() });
+        recordRate(rRes);
+        if (rRes.ok) {
+          const repos = await rRes.json();
+          repos.forEach(r => hydrateFromApiRepo(r));
+        }
+
+        // 3. Organizations + up to 5 org repos
+        try {
+          const oRes = await fetch(`${API_BASE}/users/${encodeURIComponent(state.user)}/orgs`, { headers: ghHeaders() });
+          recordRate(oRes);
+          if (oRes.ok) {
+            const orgs = await oRes.json();
+            state.orgs = orgs;
+            await Promise.all(orgs.slice(0, 5).map(async org => {
+              const orRes = await fetch(`${API_BASE}/orgs/${encodeURIComponent(org.login)}/repos?per_page=100`, { headers: ghHeaders() });
+              recordRate(orRes);
+              if (orRes.ok) {
+                const orgRepos = await orRes.json();
+                orgRepos.forEach(r => hydrateFromApiRepo(r, 'org'));
+              }
+            }));
+          }
+        } catch (e) {}
+
+        // 4. Public Events (active contributions)
+        try {
+          const evRes = await fetch(`${API_BASE}/users/${encodeURIComponent(state.user)}/events/public?per_page=100`, { headers: ghHeaders() });
+          recordRate(evRes);
+          if (evRes.ok) {
+            const events = await evRes.json();
+            state.events = events;
+            const activeTypes = { PushEvent:'pushes', PullRequestEvent:'prs', IssuesEvent:'issues', IssueCommentEvent:'comments', PullRequestReviewEvent:'reviews', CreateEvent:'pushes', ReleaseEvent:'pushes' };
+            events.forEach(ev => {
+              const field = activeTypes[ev.type];
+              if (field && ev.repo && ev.repo.name) {
+                upsertRepo(ev.repo.name, {
+                  role: ev.repo.name.toLowerCase().startsWith(state.user.toLowerCase() + '/') ? 'owner' : 'contrib',
+                  pushed_at: ev.created_at,
+                  activity: { [field]: 1 }
+                });
+              }
+            });
+          }
+        } catch (e) {}
+
+        // 5. Search Issues & PRs involving user (finds older public contributions!)
+        try {
+          const siRes = await fetch(`${API_BASE}/search/issues?q=involves:${encodeURIComponent(state.user)}&sort=updated&per_page=100`, { headers: ghHeaders() });
+          recordRate(siRes);
+          if (siRes.ok) {
+            const data = await siRes.json();
+            (data.items || []).forEach(it => {
+              if (!it.repository_url) return;
+              const full = it.repository_url.split('/repos/')[1];
+              if (!full) return;
+              const isPR = !!it.pull_request;
+              upsertRepo(full, {
+                role: full.toLowerCase().startsWith(state.user.toLowerCase() + '/') ? 'owner' : 'contrib',
+                pushed_at: it.updated_at,
+                activity: isPR ? { prs: 1 } : { issues: 1 }
+              });
+            });
+          }
+        } catch (e) {}
+
+        // 6. Search Commits by author (graceful try/catch)
+        try {
+          const scRes = await fetch(`${API_BASE}/search/commits?q=author:${encodeURIComponent(state.user)}&sort=author-date&per_page=50`, {
+            headers: ghHeaders({ Accept: 'application/vnd.github.cloak-preview+json, application/vnd.github+json' })
+          });
+          recordRate(scRes);
+          if (scRes.ok) {
+            const data = await scRes.json();
+            (data.items || []).forEach(c => {
+              if (c.repository && c.repository.full_name) {
+                upsertRepo(c.repository.full_name, {
+                  role: c.repository.full_name.toLowerCase().startsWith(state.user.toLowerCase() + '/') ? 'owner' : 'contrib',
+                  activity: { commits: 1 }
+                });
+              }
+            });
+          }
+        } catch (e) {}
+
+        // 7. Extra manually configured repositories (from System Settings)
+        state.extraRepos.split(/\r?\n/).map(s => s.trim()).filter(s => /^[^/\s]+\/[^/\s]+$/.test(s)).forEach(full => {
+          upsertRepo(full, { role: 'contrib' });
+        });
+
+        // 8. Hydrate external repos metadata (up to 18)
+        const unhydrated = getAllRepos().filter(r => !r.hydrated).slice(0, 18);
+        await Promise.all(unhydrated.map(async r => {
+          try {
+            const dr = await fetch(`${API_BASE}/repos/${r.full_name}`, { headers: ghHeaders() });
+            recordRate(dr);
+            if (dr.ok) {
+              const info = await dr.json();
+              hydrateFromApiRepo(info, r.role);
+            }
+          } catch (e) {}
+        }));
+
+        // 9. Starred repos (separate tab)
+        try {
+          const stRes = await fetch(`${API_BASE}/users/${encodeURIComponent(state.user)}/starred?per_page=100`, { headers: ghHeaders() });
+          recordRate(stRes);
+          if (stRes.ok) state.starred = await stRes.json();
+        } catch (e) {}
+
+        // 10. Profile README
+        state.profileReadme = await fetchRepoReadme(`${state.user}/${state.user}`);
+
+        state.lastSync = Date.now();
+        state.syncStatus = 'live';
+        state.syncError = null;
+        try {
+          localStorage.setItem(cacheKey(), JSON.stringify({
+            ts: state.lastSync,
+            profile: state.profile,
+            repoMap: state.repoMap,
+            orgs: state.orgs,
+            starred: state.starred,
+            events: state.events,
+            profileReadme: state.profileReadme
+          }));
+        } catch (e) {}
+
+        showToast(`Synced ${getAllRepos().length} repos (${getContributedRepos().length} contributed)`);
+      } catch (err) {
+        state.syncStatus = 'error';
+        state.syncError = err.message || 'Network or rate limit error';
+        const resetStr = state.rateLimit.reset ? new Date(state.rateLimit.reset).toLocaleTimeString('id-ID') : 'soon';
+        document.getElementById('apiErrorText').textContent =
+          `${state.syncError}. Rate limit: ${state.rateLimit.remaining}/${state.rateLimit.limit} (reset: ${resetStr}). You can add a local read-only GitHub Token in System Settings.`;
+        document.getElementById('apiErrorModal').classList.add('open');
+      } finally {
+        spinner.classList.remove('spinning');
+        onDataUpdated();
+      }
+    }
+
+    async function fetchRepoReadme(fullName) {
+      const key = fullName.toLowerCase();
+      if (state.readmeCache[key] !== undefined) return state.readmeCache[key];
+      try {
+        const res = await fetch(`${API_BASE}/repos/${fullName}/readme`, { headers: ghHeaders() });
+        recordRate(res);
+        if (!res.ok) { state.readmeCache[key] = null; return null; }
+        const data = await res.json();
+        const text = data.content ? decodeBase64Utf8(data.content) : null;
+        state.readmeCache[key] = text;
+        return text;
+      } catch (e) {
+        state.readmeCache[key] = null;
+        return null;
+      }
+    }
+
+    function updateSyncUI() {
+      const cc = document.getElementById('ccSyncLabel');
+      if (cc) {
+        cc.textContent = state.syncStatus === 'loading' ? 'Syncing…' :
+                         state.syncStatus === 'error' ? 'Error' :
+                         `${getAllRepos().length} repos`;
+      }
+      if (state.profile && state.profile.avatar_url) {
+        document.getElementById('lockAvatar').src = state.profile.avatar_url;
+      }
+      document.getElementById('lockName').textContent = state.profile ? (state.profile.name || state.profile.login) : state.user;
+    }
+
+    function onDataUpdated() {
+      updateSyncUI();
+      buildMenus();
+      renderDesktopIcons();
+      renderAllOpenWindows();
+    }
+
+    /* ============================================================
+       PREFERENCES, CLOCK & BATTERY
+       ============================================================ */
+    function applyPrefs() {
+      document.documentElement.dataset.theme = state.theme;
+      document.documentElement.dataset.glass = state.glass;
+      document.documentElement.dataset.icons = state.iconStyle;
+      document.documentElement.dataset.accent = state.accent;
+      document.documentElement.style.setProperty('--dock-size', `${state.dockSize}px`);
+
+      const wp = document.getElementById('wallpaper');
+      wp.dataset.wp = state.wallpaper;
+      wp.classList.toggle('animate', state.wpAnimate);
+
+      document.getElementById('ccThemeLabel').textContent = state.theme === 'dark' ? 'Dark' : 'Light';
+      document.getElementById('ccGlassClear').classList.toggle('active', state.glass === 'clear');
+      document.getElementById('ccGlassTinted').classList.toggle('active', state.glass === 'tinted');
+      document.querySelectorAll('[data-icon-opt]').forEach(b => b.classList.toggle('active', b.dataset.iconOpt === state.iconStyle));
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      state.wallpaper = state.theme === 'light' && state.wallpaper === 'tahoe-twilight' ? 'tahoe-day'
+                      : state.theme === 'dark' && state.wallpaper === 'tahoe-day' ? 'tahoe-twilight'
+                      : state.wallpaper;
+      localStorage.setItem('tahoe_theme', state.theme);
+      localStorage.setItem('tahoe_wp', state.wallpaper);
+      applyPrefs();
+      if (isOpen('settings')) renderSettings();
+    }
+    function setGlass(g) { state.glass = g; localStorage.setItem('tahoe_glass', g); applyPrefs(); if (isOpen('settings')) renderSettings(); }
+    function setIconStyle(s) { state.iconStyle = s; localStorage.setItem('tahoe_icons', s); applyPrefs(); if (isOpen('settings')) renderSettings(); }
+    function setAccent(a) { state.accent = a; localStorage.setItem('tahoe_accent', a); applyPrefs(); if (isOpen('settings')) renderSettings(); }
+    function setWallpaper(w) { state.wallpaper = w; localStorage.setItem('tahoe_wp', w); applyPrefs(); if (isOpen('settings')) renderSettings(); }
+    function setBrightness(v) {
+      document.getElementById('brightnessVal').textContent = `${v}%`;
+      document.getElementById('brightnessOverlay').style.opacity = ((100 - v) / 100) * 0.7;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+      const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      const hh = String(now.getHours()).padStart(2,'0');
+      const mm = String(now.getMinutes()).padStart(2,'0');
+      document.getElementById('liveClock').textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]}  ${hh}.${mm}`;
+      document.getElementById('lockTime').textContent = `${hh}:${mm}`;
+      document.getElementById('lockDate').textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+    }
+
+    function initBattery() {
+      if (navigator.getBattery) {
+        navigator.getBattery().then(b => {
+          const upd = () => {
+            document.getElementById('batteryFill').setAttribute('width', String(Math.max(2, Math.round(17 * b.level))));
+            document.getElementById('batteryBtn').title = `Battery ${Math.round(b.level*100)}%${b.charging?' (Charging)':''}`;
+          };
+          upd(); b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd);
+        }).catch(() => {});
+      }
+    }
+
+    /* ============================================================
+       DESKTOP ICONS (Right-aligned, Selectable & Draggable)
+       ============================================================ */
+    function renderDesktopIcons() {
+      const host = document.getElementById('desktopIcons');
+      const avatarHtml = state.profile && state.profile.avatar_url
+        ? `<img src="${escHtml(state.profile.avatar_url)}" style="width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.45);box-shadow:0 6px 16px rgba(0,0,0,0.3)" alt="${escHtml(state.user)}"/>`
+        : `<div style="width:46px;height:46px">${ICONS.safari}</div>`;
+
+      const items = [
+        { id: 'repos',   label: 'Repositories', icon: folderSvgForRole('owner', 48), act: () => { setFinderFilter('all'); openApp('finder'); } },
+        { id: 'contrib', label: 'Contributed',  icon: folderSvgForRole('member', 48), act: () => { setFinderFilter('contributed'); openApp('finder'); } },
+        { id: 'readme',  label: 'README.md',    icon: ICONS.docIcon, act: () => { state.textEditTarget = null; openApp('textedit'); } },
+        { id: 'webloc',  label: `${state.user}.webloc`, icon: avatarHtml, act: () => openApp('safari') }
+      ];
+
+      host.innerHTML = items.map((it, i) => `
+        <div class="desk-icon" data-di="${it.id}" style="right:18px;top:${16 + i * 96}px">
+          ${it.icon}
+          <div class="di-label">${escHtml(it.label)}</div>
+        </div>`).join('');
+
+      host.querySelectorAll('.desk-icon').forEach((el, idx) => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          host.querySelectorAll('.desk-icon').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+        });
+        el.addEventListener('dblclick', () => items[idx].act());
+        // Drag on desktop
+        el.addEventListener('pointerdown', e => {
+          if (window.innerWidth < 768) return;
+          const sx = e.clientX, sy = e.clientY;
+          const ox = el.offsetLeft, oy = el.offsetTop;
+          const mv = ev => {
+            if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
+            el.style.right = 'auto';
+            el.style.left = `${Math.max(4, Math.min(window.innerWidth - 92, ox + ev.clientX - sx))}px`;
+            el.style.top = `${Math.max(4, Math.min(window.innerHeight - 120, oy + ev.clientY - sy))}px`;
+          };
+          const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+          window.addEventListener('pointermove', mv);
+          window.addEventListener('pointerup', up);
+        });
+      });
+    }
+
+    /* ============================================================
+       FLOATING LIQUID GLASS DOCK + REPO STACK POPOVER
+       ============================================================ */
+    function renderDock() {
+      const dock = document.getElementById('dock');
+      dock.innerHTML = APP_DEFS.map(a => {
+        if (a.sep) return `<div class="dock-sep"></div>`;
+        const open = state.windows[a.id] && state.windows[a.id].open;
+        return `<button class="dock-item ${open ? 'open' : ''}" data-dock="${a.id}" aria-label="${a.title}">
+          <span class="dock-tooltip">${a.title}</span>
+          ${a.icon}
+          <span class="dock-dot"></span>
+        </button>`;
+      }).join('');
+
+      dock.querySelectorAll('.dock-item').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.dock;
+          if (id === 'launchpad') return toggleLaunchpad();
+          if (id === 'stack') return toggleRepoStack();
+          openApp(id);
+        });
+      });
+
+      dock.onmousemove = e => {
+        if (!state.dockMag || window.innerWidth < 768) return;
+        dock.querySelectorAll('.dock-item').forEach(it => {
+          const r = it.getBoundingClientRect();
+          const d = Math.abs(e.clientX - (r.left + r.width / 2));
+          const maxD = 128;
+          const sc = d < maxD ? 1 + 0.44 * Math.cos((d / maxD) * (Math.PI / 2)) : 1;
+          it.style.transform = `scale(${sc.toFixed(3)}) translateY(${-((sc - 1) * 20).toFixed(1)}px)`;
+        });
+      };
+      dock.onmouseleave = () => dock.querySelectorAll('.dock-item').forEach(it => { it.style.transform = ''; });
+    }
+
+    function toggleRepoStack() {
+      const pop = document.getElementById('repoStackPopover');
+      const was = pop.classList.contains('open');
+      closeMenus();
+      if (was) return;
+      const top = [...getAllRepos()].sort((a,b) => new Date(b.pushed_at||0) - new Date(a.pushed_at||0)).slice(0, 12);
+      pop.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px">
+          <strong style="font-size:13px">Recent Repositories (${getAllRepos().length})</strong>
+          <button class="lg-pill" style="padding:2px 9px;font-size:11px" onclick="closeMenus();openApp('finder')">Open Finder</button>
+        </div>
+        <div class="scroll-area" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:310px">
+          ${top.map(r => `
+            <div class="repo-card" style="padding:8px 4px" onclick="closeMenus();openQuickLook('${escHtml(r.full_name)}')">
+              ${folderSvgForRole(r.isFork && r.role==='owner' ? 'fork' : r.role, 38)}
+              <div style="font-size:10.5px;font-weight:500;word-break:break-word;line-height:1.2">${escHtml(r.name)}</div>
+            </div>`).join('')}
+        </div>`;
+      pop.classList.add('open');
+    }
+
+    /* ============================================================
+       WINDOW MANAGER (Drag, Multi-Edge Resize, Hover Tile, Focus)
+       ============================================================ */
+    const WIN_GEOM = {
+      finder:   { w: 800, h: 500, x: 52,  y: 52,  title: 'Finder — Repositories' },
+      safari:   { w: 800, h: 520, x: 112, y: 66,  title: 'Safari — github.com/9Evz' },
+      terminal: { w: 600, h: 380, x: 168, y: 120, title: 'zsh — 9Evz' },
+      textedit: { w: 640, h: 460, x: 148, y: 80,  title: 'TextEdit — README.md' },
+      activity: { w: 680, h: 460, x: 158, y: 86,  title: 'Activity Monitor' },
+      settings: { w: 660, h: 460, x: 178, y: 92,  title: 'System Settings' },
+      about:    { w: 300, h: 400, x: 874, y: 64,  title: 'About This Mac' },
+      trash:    { w: 380, h: 250, x: 260, y: 160, title: 'Trash' }
+    };
+
+    function ensureWindow(id) {
+      if (state.windows[id]) return state.windows[id];
+      const g = WIN_GEOM[id] || { w: 540, h: 380, x: 120, y: 80, title: id };
+      const maxX = Math.max(10, window.innerWidth - g.w - 110);
+      const x = id === 'about' ? Math.max(14, window.innerWidth - g.w - 122) : Math.max(12, Math.min(g.x, maxX));
+      const y = Math.max(38, Math.min(g.y, Math.max(40, window.innerHeight - g.h - 94)));
+
+      const el = document.createElement('section');
+      el.className = 'mac-window lg-rim closed';
+      el.id = `win-${id}`;
+      el.style.width = `${g.w}px`;
+      el.style.height = `${g.h}px`;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.innerHTML = `
+        <div class="win-titlebar">
+          <div class="traffic-lights">
+            <button class="tl tl-close" title="Close" onclick="closeApp('${id}')"><span>×</span></button>
+            <button class="tl tl-min" title="Minimize" onclick="minimizeApp('${id}')"><span>−</span></button>
+            <button class="tl tl-zoom" title="Zoom / Tile" onclick="toggleZoom('${id}')"><span>⤢</span></button>
+            <div class="tile-popover lg-rim" id="tile-${id}">
+              <button class="menu-row" onclick="tileWindow('${id}','left')">Left Half</button>
+              <button class="menu-row" onclick="tileWindow('${id}','right')">Right Half</button>
+              <button class="menu-row" onclick="tileWindow('${id}','top')">Top Half</button>
+              <button class="menu-row" onclick="tileWindow('${id}','bottom')">Bottom Half</button>
+              <div class="menu-sep"></div>
+              <button class="menu-row" onclick="tileWindow('${id}','fill')">Fill Screen</button>
+              <button class="menu-row" onclick="tileWindow('${id}','center')">Center</button>
+            </div>
+          </div>
+          <div class="win-title" id="title-${id}">${escHtml(g.title)}</div>
+          <div style="width:54px"></div>
+        </div>
+        <div class="win-body" id="body-${id}"></div>
+        <div class="rz-se" data-rz="se"></div>
+        <div class="rz-sw" data-rz="sw"></div>
+        <div class="rz-e" data-rz="e"></div>
+        <div class="rz-s" data-rz="s"></div>
+        <div class="rz-w" data-rz="w"></div>
+      `;
+      document.getElementById('windowsLayer').appendChild(el);
+      el.addEventListener('pointerdown', () => focusApp(id));
+
+      // Hover green button (~280ms) shows Tahoe tiling popover
+      let hoverTimer = null;
+      const zoomBtn = el.querySelector('.tl-zoom');
+      const tilePop = el.querySelector('.tile-popover');
+      zoomBtn.addEventListener('mouseenter', () => { hoverTimer = setTimeout(() => tilePop.classList.add('show'), 280); });
+      zoomBtn.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+      tilePop.addEventListener('mouseleave', () => tilePop.classList.remove('show'));
+
+      // Drag titlebar
+      const tb = el.querySelector('.win-titlebar');
+      tb.addEventListener('dblclick', e => { if (!e.target.closest('.traffic-lights')) toggleZoom(id); });
+      tb.addEventListener('pointerdown', e => {
+        if (e.target.closest('.traffic-lights') || window.innerWidth < 768) return;
+        const sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
+        tb.setPointerCapture(e.pointerId);
+        const mv = ev => {
+          el.style.left = `${Math.max(-240, Math.min(window.innerWidth - 100, ox + ev.clientX - sx))}px`;
+          el.style.top = `${Math.max(28, Math.min(window.innerHeight - 60, oy + ev.clientY - sy))}px`;
+        };
+        const up = () => { tb.removeEventListener('pointermove', mv); tb.removeEventListener('pointerup', up); };
+        tb.addEventListener('pointermove', mv); tb.addEventListener('pointerup', up);
+      });
+
+      // Multi-edge Resize
+      el.querySelectorAll('[data-rz]').forEach(h => {
+        const dir = h.dataset.rz;
+        h.addEventListener('pointerdown', e => {
+          if (window.innerWidth < 768) return;
+          e.stopPropagation();
+          const sx = e.clientX, sy = e.clientY;
+          const ow = el.offsetWidth, oh = el.offsetHeight, ol = el.offsetLeft;
+          h.setPointerCapture(e.pointerId);
+          const mv = ev => {
+            const dx = ev.clientX - sx, dy = ev.clientY - sy;
+            if (dir.includes('e')) el.style.width = `${Math.max(290, ow + dx)}px`;
+            if (dir.includes('s')) el.style.height = `${Math.max(220, oh + dy)}px`;
+            if (dir.includes('w')) {
+              const nw = Math.max(290, ow - dx);
+              el.style.width = `${nw}px`;
+              el.style.left = `${ol + (ow - nw)}px`;
+            }
+          };
+          const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); };
+          h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up);
+        });
+      });
+
+      state.windows[id] = { el, open: false, zoomed: false, prevGeom: null };
+      return state.windows[id];
+    }
+
+    const isOpen = id => !!(state.windows[id] && state.windows[id].open && !state.windows[id].el.classList.contains('closed'));
+
+    function focusApp(id) {
+      const w = state.windows[id]; if (!w) return;
+      document.querySelectorAll('.mac-window').forEach(x => x.classList.add('inactive'));
+      w.el.classList.remove('inactive');
+      w.el.style.zIndex = ++state.zTop;
+      state.activeApp = id;
+      const d = APP_DEFS.find(a => a.id === id);
+      document.getElementById('activeAppLabel').textContent = id === 'about' ? 'Finder' : (d ? d.title : 'Finder');
+    }
+
+    function openApp(id) {
+      const w = ensureWindow(id);
+      w.open = true;
+      w.el.classList.remove('closed');
+      w.el.classList.add('anim-in');
+      setTimeout(() => w.el.classList.remove('anim-in'), 250);
+      focusApp(id);
+      renderApp(id);
+      renderDock();
+    }
+    function closeApp(id) { const w = state.windows[id]; if (!w) return; w.open = false; w.el.classList.add('closed'); renderDock(); }
+    function minimizeApp(id) { const w = state.windows[id]; if (!w) return; w.el.classList.add('closed'); }
+
+    function tileWindow(id, mode) {
+      const w = ensureWindow(id); const el = w.el;
+      document.querySelectorAll('.tile-popover').forEach(p => p.classList.remove('show'));
+      const top = 34, bot = 82, aw = window.innerWidth - 16, ah = window.innerHeight - top - bot;
+      if (mode === 'left')   { el.style.left = '8px'; el.style.top = `${top}px`; el.style.width = `${aw/2-4}px`; el.style.height = `${ah}px`; }
+      if (mode === 'right')  { el.style.left = `${aw/2+12}px`; el.style.top = `${top}px`; el.style.width = `${aw/2-4}px`; el.style.height = `${ah}px`; }
+      if (mode === 'top')    { el.style.left = '8px'; el.style.top = `${top}px`; el.style.width = `${aw}px`; el.style.height = `${ah/2-4}px`; }
+      if (mode === 'bottom') { el.style.left = '8px'; el.style.top = `${top+ah/2+4}px`; el.style.width = `${aw}px`; el.style.height = `${ah/2-4}px`; }
+      if (mode === 'fill')   { el.style.left = '8px'; el.style.top = `${top}px`; el.style.width = `${aw}px`; el.style.height = `${ah}px`; }
+      if (mode === 'center') {
+        const g = WIN_GEOM[id] || { w: 600, h: 420 };
+        el.style.width = `${Math.min(g.w, aw)}px`; el.style.height = `${Math.min(g.h, ah)}px`;
+        el.style.left = `${Math.max(8, (window.innerWidth - el.offsetWidth)/2)}px`;
+        el.style.top = `${Math.max(top, (window.innerHeight - el.offsetHeight)/2 - 16)}px`;
+      }
+      focusApp(id);
+    }
+
+    function toggleZoom(id) {
+      const w = state.windows[id]; if (!w) return;
+      if (!w.zoomed) {
+        w.prevGeom = { l: w.el.style.left, t: w.el.style.top, w: w.el.style.width, h: w.el.style.height };
+        tileWindow(id, 'fill'); w.zoomed = true;
+      } else {
+        if (w.prevGeom) { w.el.style.left = w.prevGeom.l; w.el.style.top = w.prevGeom.t; w.el.style.width = w.prevGeom.w; w.el.style.height = w.prevGeom.h; }
+        w.zoomed = false;
+      }
+    }
+
+    function renderApp(id) {
+      if (id === 'finder') renderFinder();
+      else if (id === 'safari') renderSafari();
+      else if (id === 'terminal') renderTerminal();
+      else if (id === 'textedit') renderTextEdit();
+      else if (id === 'activity') renderActivity();
+      else if (id === 'settings') renderSettings();
+      else if (id === 'about') renderAbout();
+      else if (id === 'trash') renderTrash();
+    }
+    function renderAllOpenWindows() {
+      Object.keys(state.windows).forEach(id => { if (isOpen(id) && id !== 'terminal') renderApp(id); });
+    }
+
+    /* ============================================================
+       APP 1: FINDER (All + Owned + Contributed + Orgs + Starred + Miller Columns)
+       ============================================================ */
+    function getFilteredFinderRepos() {
+      const f = state.finder;
+      let list = f.filter === 'starred'
+        ? state.starred.map(r => ({ ...r, role: r.owner.login.toLowerCase()===state.user.toLowerCase() ? 'owner' : 'contrib', activity: {} }))
+        : getAllRepos();
+
+      if (f.filter === 'owned') list = list.filter(r => r.role === 'owner');
+      else if (f.filter === 'contributed') list = list.filter(r => r.role !== 'owner');
+      else if (f.filter === 'orgs') list = list.filter(r => r.role === 'org');
+      else if (f.filter === 'demo') list = list.filter(r => r.homepage && r.homepage.trim());
+      else if (f.filter === 'recent') list = [...list].sort((a,b)=>new Date(b.pushed_at||0)-new Date(a.pushed_at||0)).slice(0, 20);
+      else if (f.filter.startsWith('role:')) {
+        const rk = f.filter.slice(5);
+        list = rk === 'fork' ? list.filter(r => r.isFork) : list.filter(r => r.role === rk);
+      } else if (f.filter.startsWith('lang:')) {
+        list = list.filter(r => r.language === f.filter.slice(5));
+      }
+
+      if (f.search.trim()) {
+        const q = f.search.toLowerCase();
+        list = list.filter(r =>
+          (r.full_name || r.name).toLowerCase().includes(q) ||
+          (r.description || '').toLowerCase().includes(q) ||
+          (r.language || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (f.sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+      else if (f.sort === 'stars') list.sort((a,b) => (b.stargazers_count||0) - (a.stargazers_count||0));
+      else if (f.sort === 'role') list.sort((a,b) => a.role.localeCompare(b.role));
+      else list.sort((a,b) => new Date(b.pushed_at||0) - new Date(a.pushed_at||0));
+      return list;
+    }
+
+    function activitySummary(r) {
+      if (!r.activity) return '';
+      const parts = [];
+      if (r.activity.prs) parts.push(`${r.activity.prs} PR`);
+      if (r.activity.issues) parts.push(`${r.activity.issues} Issue`);
+      if (r.activity.commits) parts.push(`${r.activity.commits} Commit`);
+      if (r.activity.pushes) parts.push(`${r.activity.pushes} Push`);
+      if (r.activity.reviews) parts.push(`${r.activity.reviews} Review`);
+      return parts.join(' • ');
+    }
+
+    function renderFinder() {
+      const body = document.getElementById('body-finder');
+      if (!body) return;
+      const list = getFilteredFinderRepos();
+      const all = getAllRepos();
+      const langCounts = {};
+      all.forEach(r => { if (r.language) langCounts[r.language] = (langCounts[r.language]||0) + 1; });
+      const langs = Object.entries(langCounts).sort((a,b)=>b[1]-a[1]);
+
+      const sel = list.find(r => r.full_name === state.finder.selectedKey) || list[0] || null;
+      if (sel) state.finder.selectedKey = sel.full_name;
+
+      const filterLabels = {
+        all:'All Repositories', owned:'Owned', contributed:'Contributed & Collabs',
+        orgs:'Organizations', starred:'Starred', demo:'Live Demos', recent:'Recent Activity'
+      };
+      const curLabel = filterLabels[state.finder.filter] || state.finder.filter.replace(/^(role:|lang:)/, '');
+
+      let contentHtml = '';
+      if (state.syncStatus === 'loading' && !all.length) {
+        contentHtml = `<div style="padding:52px;text-align:center;color:var(--text-secondary)">Aggregating owned, org, member, PR & commit repos for @${escHtml(state.user)}…</div>`;
+      } else if (!list.length) {
+        contentHtml = `<div style="padding:44px;text-align:center;color:var(--text-secondary)">No repositories in this view.</div>`;
+      } else if (state.finder.view === 'icons') {
+        contentHtml = `<div class="finder-grid">${list.map(r => `
+          <div class="repo-card ${sel && sel.full_name===r.full_name ? 'selected' : ''}"
+               onclick="selectFinderRepo('${escHtml(r.full_name)}')"
+               ondblclick="openQuickLook('${escHtml(r.full_name)}')">
+            ${folderSvgForRole(r.isFork && r.role==='owner' ? 'fork' : r.role, 50)}
+            <div class="repo-name">${escHtml(r.name)}</div>
+            <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center">
+              ${roleBadgeHtml(r)}
+              <span class="repo-sub">★ ${r.stargazers_count||0}</span>
+            </div>
+            ${r.role !== 'owner' ? `<div class="repo-sub" style="font-size:9.5px">${escHtml(r.owner.login)}</div>` : ''}
+          </div>`).join('')}</div>`;
+      } else if (state.finder.view === 'list') {
+        contentHtml = `<table class="finder-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Language</th><th>Stars</th><th>Activity</th><th>Updated</th></tr></thead>
+          <tbody>${list.map(r => `
+            <tr class="${sel && sel.full_name===r.full_name ? 'selected' : ''}"
+                onclick="selectFinderRepo('${escHtml(r.full_name)}')"
+                ondblclick="openQuickLook('${escHtml(r.full_name)}')">
+              <td style="font-weight:500">${escHtml(r.full_name)}</td>
+              <td>${roleBadgeHtml(r)}</td>
+              <td>${r.language ? `<span class="lang-dot" style="background:${LANG_COLORS[r.language]||'#888'}"></span> ${escHtml(r.language)}` : '—'}</td>
+              <td>${r.stargazers_count||0}</td>
+              <td style="font-size:11px;color:var(--text-secondary)">${escHtml(activitySummary(r) || '—')}</td>
+              <td style="color:var(--text-secondary)">${timeAgo(r.pushed_at)}</td>
+            </tr>`).join('')}</tbody></table>`;
+      } else {
+        // Miller Columns View
+        contentHtml = `
+          <div class="miller-wrap">
+            <div class="miller-col scroll-area">
+              ${list.map(r => `
+                <button class="miller-item ${sel && sel.full_name===r.full_name ? 'selected' : ''}" onclick="selectFinderRepo('${escHtml(r.full_name)}')">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(r.name)}</span>
+                  <span style="opacity:0.65">›</span>
+                </button>`).join('')}
+            </div>
+            <div class="miller-inspector scroll-area">
+              ${sel ? `
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                  ${folderSvgForRole(sel.isFork && sel.role==='owner' ? 'fork' : sel.role, 46)}
+                  <div style="min-width:0">
+                    <div style="font-size:16px;font-weight:700;word-break:break-word">${escHtml(sel.full_name)}</div>
+                    <div style="display:flex;gap:6px;align-items:center;margin-top:3px">
+                      ${roleBadgeHtml(sel)}
+                      ${sel.language ? `<span style="font-size:11.5px;color:var(--text-secondary)"><span class="lang-dot" style="background:${LANG_COLORS[sel.language]||'#888'}"></span> ${escHtml(sel.language)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px">${escHtml(sel.description || 'No description provided.')}</p>
+                ${activitySummary(sel) ? `<div style="margin-bottom:12px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);font-size:11.5px;color:var(--accent-text)"><b>Contribution:</b> ${escHtml(activitySummary(sel))}</div>` : ''}
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;padding:10px;border-radius:12px;background:var(--card-bg);border:1px solid var(--lg-divider);margin-bottom:12px">
+                  <div><span style="color:var(--text-secondary)">Stars:</span> ${sel.stargazers_count||0}</div>
+                  <div><span style="color:var(--text-secondary)">Forks:</span> ${sel.forks_count||0}</div>
+                  <div><span style="color:var(--text-secondary)">Size:</span> ${fmtSize(sel.size)}</div>
+                  <div><span style="color:var(--text-secondary)">Updated:</span> ${fmtDate(sel.pushed_at)}</div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+                  <a class="lg-pill primary" href="${escHtml(sel.html_url)}" target="_blank" rel="noopener">Open GitHub</a>
+                  ${sel.homepage ? `<a class="lg-pill" href="${escHtml(sel.homepage)}" target="_blank" rel="noopener">Live Demo</a>` : ''}
+                  <button class="lg-pill" onclick="openQuickLook('${escHtml(sel.full_name)}')">Quick Look</button>
+                  <button class="lg-pill" onclick="openReadmeInTextEdit('${escHtml(sel.full_name)}')">Open README</button>
+                </div>
+                <div id="millerReadme" class="md-view" style="border-top:1px solid var(--lg-divider);padding-top:12px">Loading README preview…</div>
+              ` : ''}
+            </div>
+          </div>`;
+      }
+
+      const totalSize = list.reduce((s, r) => s + (r.size || 0), 0);
+
+      body.innerHTML = `
+        <div class="finder-shell">
+          <aside class="lg-sidebar scroll-area">
+            <div class="sb-section">Favorites</div>
+            ${[
+              ['all','All Repositories',all.length],
+              ['owned','Owned',getOwnedRepos().length],
+              ['contributed','Contributed & Collabs',getContributedRepos().length],
+              ['orgs','Organizations',all.filter(r=>r.role==='org').length],
+              ['starred','Starred',state.starred.length],
+              ['demo','Live Demos',all.filter(r=>r.homepage&&r.homepage.trim()).length],
+              ['recent','Recent Activity',Math.min(20,all.length)]
+            ].map(([k,l,c]) => `<button class="sb-item ${state.finder.filter===k?'active':''}" onclick="setFinderFilter('${k}')">
+              <div class="sb-left"><span>${l}</span></div><span class="sb-count">${c}</span>
+            </button>`).join('')}
+
+            <div class="sb-section" style="margin-top:8px">Role Filter</div>
+            ${[
+              ['role:owner','Owner',all.filter(r=>r.role==='owner').length],
+              ['role:member','Member / Org',all.filter(r=>r.role==='member'||r.role==='org').length],
+              ['role:contrib','Contributor',all.filter(r=>r.role==='contrib').length],
+              ['role:fork','Fork',all.filter(r=>r.isFork).length]
+            ].map(([k,l,c]) => `<button class="sb-item ${state.finder.filter===k?'active':''}" onclick="setFinderFilter('${k}')">
+              <div class="sb-left"><span>${l}</span></div><span class="sb-count">${c}</span>
+            </button>`).join('')}
+
+            <div class="sb-section" style="margin-top:8px">Languages</div>
+            ${langs.map(([l,c]) => `<button class="sb-item ${state.finder.filter==='lang:'+l?'active':''}" onclick="setFinderFilter('lang:${escHtml(l)}')">
+              <div class="sb-left"><span class="lang-dot" style="background:${LANG_COLORS[l]||'#888'}"></span><span>${escHtml(l)}</span></div>
+              <span class="sb-count">${c}</span>
+            </button>`).join('')}
+          </aside>
+
+          <div class="finder-main">
+            <div class="finder-toolbar">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <button class="lg-pill" style="padding:4px 9px" onclick="finderBack()" title="Back">‹</button>
+                <button class="lg-pill" style="padding:4px 9px" onclick="finderForward()" title="Forward">›</button>
+                <strong style="font-size:12.5px;margin-left:4px">${escHtml(curLabel)}</strong>
+                <span style="font-size:11px;color:var(--text-secondary)">(${list.length})</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <div class="seg-capsule">
+                  <button class="seg-btn ${state.finder.view==='icons'?'active':''}" onclick="state.finder.view='icons';renderFinder()">Icons</button>
+                  <button class="seg-btn ${state.finder.view==='list'?'active':''}" onclick="state.finder.view='list';renderFinder()">List</button>
+                  <button class="seg-btn ${state.finder.view==='columns'?'active':''}" onclick="state.finder.view='columns';renderFinder()">Columns</button>
+                </div>
+                <select class="lg-input" style="padding:4px 10px" onchange="state.finder.sort=this.value;renderFinder()">
+                  <option value="updated" ${state.finder.sort==='updated'?'selected':''}>Updated</option>
+                  <option value="stars" ${state.finder.sort==='stars'?'selected':''}>Stars</option>
+                  <option value="name" ${state.finder.sort==='name'?'selected':''}>Name</option>
+                  <option value="role" ${state.finder.sort==='role'?'selected':''}>Role</option>
+                </select>
+                <input class="lg-input" style="width:140px" placeholder="Search…" value="${escHtml(state.finder.search)}" oninput="state.finder.search=this.value;renderFinder()" />
+                <button class="lg-pill" style="padding:4px 9px" title="Quick Look (Space)" onclick="if(state.finder.selectedKey) openQuickLook(state.finder.selectedKey)">👁</button>
+              </div>
+            </div>
+            <div class="scroll-area" style="flex:1;min-height:0;display:flex;flex-direction:column">${contentHtml}</div>
+            <div class="finder-status">
+              <span>${escHtml(state.user)} › ${escHtml(curLabel)}</span>
+              <span>${list.length} items • ${fmtSize(totalSize)}</span>
+            </div>
+          </div>
+        </div>`;
+
+      if (state.finder.view === 'columns' && sel) {
+        fetchRepoReadme(sel.full_name).then(md => {
+          const el = document.getElementById('millerReadme');
+          if (el && state.finder.selectedKey === sel.full_name) {
+            el.innerHTML = md ? renderMarkdown(md) : '<span style="color:var(--text-tertiary)">No README.md available for this repository.</span>';
+          }
+        });
+      }
+    }
+
+    function setFinderFilter(f) {
+      if (state.finder.filter !== f) {
+        state.finder.history = state.finder.history.slice(0, state.finder.histIdx + 1);
+        state.finder.history.push(f);
+        state.finder.histIdx++;
+        state.finder.filter = f;
+      }
+      renderFinder();
+    }
+    function finderBack() {
+      if (state.finder.histIdx > 0) {
+        state.finder.histIdx--;
+        state.finder.filter = state.finder.history[state.finder.histIdx];
+        renderFinder();
+      }
+    }
+    function finderForward() {
+      if (state.finder.histIdx < state.finder.history.length - 1) {
+        state.finder.histIdx++;
+        state.finder.filter = state.finder.history[state.finder.histIdx];
+        renderFinder();
+      }
+    }
+    function selectFinderRepo(fullName) { state.finder.selectedKey = fullName; renderFinder(); }
+
+    /* ============================================================
+       QUICK LOOK (Spacebar / Double-click)
+       ============================================================ */
+    function openQuickLook(fullName) {
+      const r = state.repoMap[fullName.toLowerCase()] || state.starred.find(x => x.full_name.toLowerCase() === fullName.toLowerCase());
+      if (!r) return;
+      const box = document.getElementById('quickLookBox');
+      box.innerHTML = `
+        <div class="win-titlebar">
+          <div class="traffic-lights"><button class="tl tl-close" onclick="closeQuickLook()"><span>×</span></button></div>
+          <div class="win-title">${escHtml(r.full_name)}</div>
+          <div style="width:20px"></div>
+        </div>
+        <div class="scroll-area" style="padding:18px 22px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:14px">
+            ${folderSvgForRole(r.isFork && r.role==='owner' ? 'fork' : (r.role||'owner'), 52)}
+            <div style="min-width:0">
+              <div style="font-size:18px;font-weight:700;word-break:break-word">${escHtml(r.name)}</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:12px;color:var(--text-secondary)">
+                ${roleBadgeHtml(r)}
+                ${r.language ? `<span><span class="lang-dot" style="background:${LANG_COLORS[r.language]||'#888'}"></span> ${escHtml(r.language)}</span>` : ''}
+                <span>★ ${r.stargazers_count||0}</span><span>Forks ${r.forks_count||0}</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:13px;line-height:1.5">${escHtml(r.description || 'No description provided.')}</p>
+          ${activitySummary(r) ? `<div style="padding:8px 12px;border-radius:12px;background:var(--accent-soft);font-size:12px;color:var(--accent-text)"><b>Contribution reason:</b> ${escHtml(activitySummary(r))}</div>` : ''}
+          <div style="display:flex;gap:6px;align-items:center">
+            <input class="lg-input" style="flex:1;font-family:var(--font-mono);font-size:11.5px" readonly value="git clone ${escHtml(r.clone_url || `https://github.com/${r.full_name}.git`)}" />
+            <button class="lg-pill" onclick="copyText('git clone ${escHtml(r.clone_url || `https://github.com/${r.full_name}.git`)}','Clone command copied')">Copy</button>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+            <button class="lg-pill" onclick="closeQuickLook();openReadmeInTextEdit('${escHtml(r.full_name)}')">Open in TextEdit</button>
+            ${r.homepage ? `<a class="lg-pill" href="${escHtml(r.homepage)}" target="_blank" rel="noopener">Live Demo</a>` : ''}
+            <a class="lg-pill primary" href="${escHtml(r.html_url)}" target="_blank" rel="noopener">Open on GitHub</a>
+          </div>
+          <div id="qlReadme" class="md-view" style="border-top:1px solid var(--lg-divider);padding-top:12px">Loading README…</div>
+        </div>`;
+      document.getElementById('quickLookOverlay').classList.add('open');
+      fetchRepoReadme(r.full_name).then(md => {
+        const el = document.getElementById('qlReadme');
+        if (el) el.innerHTML = md ? renderMarkdown(md) : '<span style="color:var(--text-tertiary)">No README.md found.</span>';
+      });
+    }
+    function closeQuickLook() { document.getElementById('quickLookOverlay').classList.remove('open'); }
+
+    /* ============================================================
+       APP 2: SAFARI (GitHub Tahoe View: Profile / Contributed / Activity / Orgs)
+       ============================================================ */
+    function renderSafari() {
+      const body = document.getElementById('body-safari');
+      if (!body) return;
+      const p = state.profile;
+      const owned = getOwnedRepos();
+      const contrib = getContributedRepos();
+
+      let mainHtml = '';
+      if (state.safariTab === 'profile') {
+        const top = [...getAllRepos()].sort((a,b)=>(b.stargazers_count||0)-(a.stargazers_count||0)).slice(0, 6);
+        mainHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
+          ${top.map(r => `<div style="padding:12px;border-radius:14px;background:var(--card-bg);border:1px solid var(--lg-divider);cursor:pointer" onclick="openQuickLook('${escHtml(r.full_name)}')">
+            <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px">
+              <strong style="color:var(--accent-text);font-size:12.5px">${escHtml(r.name)}</strong>
+              ${roleBadgeHtml(r)}
+            </div>
+            <p style="font-size:11.5px;color:var(--text-secondary);min-height:30px;margin-bottom:6px">${escHtml(r.description||'No description')}</p>
+            <div style="font-size:11px;color:var(--text-tertiary)">${r.language?`<span class="lang-dot" style="background:${LANG_COLORS[r.language]||'#888'}"></span> ${escHtml(r.language)} • `:''}★ ${r.stargazers_count||0}</div>
+          </div>`).join('')}
+        </div>`;
+      } else if (state.safariTab === 'contributed') {
+        mainHtml = contrib.length ? `<div style="display:flex;flex-direction:column;gap:8px">
+          ${contrib.map(r => `<div style="padding:12px;border-radius:14px;background:var(--card-bg);border:1px solid var(--lg-divider);display:flex;justify-content:space-between;gap:12px;cursor:pointer" onclick="openQuickLook('${escHtml(r.full_name)}')">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px"><strong>${escHtml(r.full_name)}</strong>${roleBadgeHtml(r)}</div>
+              <p style="font-size:11.5px;color:var(--text-secondary);margin-top:3px">${escHtml(r.description||'')}</p>
+              ${activitySummary(r)?`<div style="font-size:11px;color:var(--accent-text);margin-top:3px">${escHtml(activitySummary(r))}</div>`:''}
+            </div>
+            <span style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap">★ ${r.stargazers_count||0}</span>
+          </div>`).join('')}
+        </div>` : `<div style="padding:32px;text-align:center;color:var(--text-secondary)">No external contributed repos discovered yet. You can add private/unindexed repos in System Settings → GitHub Sync → Extra Repositories.</div>`;
+      } else if (state.safariTab === 'activity') {
+        mainHtml = state.events.length ? `<div style="display:flex;flex-direction:column;gap:6px">
+          ${state.events.slice(0, 25).map(ev => `<div style="padding:9px 12px;border-radius:12px;background:var(--card-bg);border:1px solid var(--lg-divider);display:flex;justify-content:space-between;font-size:12px;gap:10px">
+            <span><b>${escHtml(ev.type.replace('Event',''))}</b> on <span style="color:var(--accent-text);cursor:pointer" onclick="openQuickLook('${escHtml(ev.repo.name)}')">${escHtml(ev.repo.name)}</span></span>
+            <span style="color:var(--text-secondary);font-size:11px;white-space:nowrap">${timeAgo(ev.created_at)}</span>
+          </div>`).join('')}
+        </div>` : `<div style="padding:32px;text-align:center;color:var(--text-secondary)">No recent public events.</div>`;
+      } else {
+        mainHtml = state.orgs.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
+          ${state.orgs.map(o => `<a href="https://github.com/${escHtml(o.login)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;padding:14px;border-radius:14px;background:var(--card-bg);border:1px solid var(--lg-divider);display:flex;align-items:center;gap:10px">
+            <img src="${escHtml(o.avatar_url)}" style="width:40px;height:40px;border-radius:10px" alt="${escHtml(o.login)}"/>
+            <div><div style="font-weight:600">${escHtml(o.login)}</div><div style="font-size:11px;color:var(--text-secondary)">Organization</div></div>
+          </a>`).join('')}
+        </div>` : `<div style="padding:32px;text-align:center;color:var(--text-secondary)">No public organizations listed for @${escHtml(state.user)}.</div>`;
+      }
+
+      body.innerHTML = `
+        <div style="padding:0 14px 10px;display:flex;justify-content:center;gap:8px;align-items:center">
+          <div class="lg-pill" style="flex:1;max-width:460px;justify-content:center;cursor:default;color:var(--text-secondary)">🔒 github.com/${escHtml(state.user)}</div>
+          <button class="lg-pill" style="padding:5px 10px" onclick="syncAllGitHub(true)">↻</button>
+          <a class="lg-pill" style="padding:5px 10px" href="https://github.com/${escHtml(state.user)}" target="_blank" rel="noopener">↗</a>
+        </div>
+        <div class="scroll-area" style="flex:1;padding:0 18px 18px">
+          ${p ? `<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px;border-radius:18px;background:var(--card-bg);border:1px solid var(--lg-divider);margin-bottom:14px">
+            <img src="${escHtml(p.avatar_url)}" alt="${escHtml(p.login)}" style="width:72px;height:72px;border-radius:999px;border:2px solid var(--lg-border)"/>
+            <div style="flex:1;min-width:180px">
+              <div style="font-size:20px;font-weight:700">${escHtml(p.name || p.login)}</div>
+              <div style="font-size:12.5px;color:var(--text-secondary)">@${escHtml(p.login)}${p.location?` • ${escHtml(p.location)}`:''}</div>
+              ${p.bio?`<p style="margin-top:4px;font-size:12.5px">${escHtml(p.bio)}</p>`:''}
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:11.5px;color:var(--text-secondary)">
+                <span><b style="color:var(--text-primary)">${owned.length}</b> owned</span>
+                <span><b style="color:var(--text-primary)">${contrib.length}</b> contributed</span>
+                <span><b style="color:var(--text-primary)">${p.followers}</b> followers</span>
+                <span><b style="color:var(--text-primary)">${p.following}</b> following</span>
+              </div>
+            </div>
+          </div>` : ''}
+          <div class="seg-capsule" style="margin-bottom:12px">
+            ${[['profile','Profile'],['contributed','Contributed'],['activity','Activity Feed'],['orgs','Orgs']].map(([k,l]) =>
+              `<button class="seg-btn ${state.safariTab===k?'active':''}" onclick="state.safariTab='${k}';renderSafari()">${l}</button>`).join('')}
+          </div>
+          ${mainHtml}
+        </div>`;
+    }
+
+    /* ============================================================
+       APP 3: TERMINAL (zsh — real data commands)
+       ============================================================ */
+    let termReady = false;
+    function renderTerminal() {
+      const body = document.getElementById('body-terminal');
+      if (!body || termReady) return;
+      termReady = true;
+      body.innerHTML = `
+        <div class="term-body scroll-area" id="termOut" onclick="document.getElementById('termInput').focus()">
+          <div class="term-line" style="color:#94a3b8">macOS Tahoe 26.0.1 — Last login: ${new Date().toDateString()} on ttys000</div>
+          <div class="term-line" style="color:#64d2ff">Type <b style="color:#ffd60a">help</b>, <b style="color:#ffd60a">neofetch</b>, or <b style="color:#ffd60a">ls contributed</b>.</div>
+        </div>
+        <form class="term-input-row" id="termForm">
+          <span class="term-prompt">9evz@MacBook-Pro ~ %</span>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false" />
+        </form>`;
+
+      const inp = document.getElementById('termInput');
+      const cmds = ['help','neofetch','whoami','ls','ls owned','ls contributed','ls orgs','ls starred','orgs','events','cat readme','open','theme dark','theme light','glass clear','glass tinted','icons default','icons dark','icons clear','icons tinted','sync','date','uname -a','clear'];
+
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp' && state.termHistory.length) {
+          e.preventDefault(); state.termHistIdx = Math.min(state.termHistory.length - 1, state.termHistIdx + 1);
+          inp.value = state.termHistory[state.termHistIdx];
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault(); state.termHistIdx = Math.max(-1, state.termHistIdx - 1);
+          inp.value = state.termHistIdx >= 0 ? state.termHistory[state.termHistIdx] : '';
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const m = cmds.find(c => c.startsWith(inp.value.trim()));
+          if (m) inp.value = m;
+        }
+      });
+
+      document.getElementById('termForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const raw = inp.value.trim(); inp.value = '';
+        if (!raw) return;
+        state.termHistory.unshift(raw); state.termHistIdx = -1;
+        termPrint(`<span class="term-prompt">${escHtml(state.user.toLowerCase())}@MacBook-Pro ~ %</span> ${escHtml(raw)}`);
+        runTermCmd(raw);
+      });
+    }
+
+    function termPrint(html) {
+      const out = document.getElementById('termOut'); if (!out) return;
+      const d = document.createElement('div'); d.className = 'term-line'; d.innerHTML = html;
+      out.appendChild(d); out.scrollTop = out.scrollHeight;
+    }
+
+    function runTermCmd(raw) {
+      const lc = raw.toLowerCase();
+      const [cmd, ...rest] = raw.split(/\s+/);
+      const arg = rest.join(' ');
+      if (lc === 'clear') { document.getElementById('termOut').innerHTML = ''; return; }
+      if (lc === 'help') return termPrint(`Commands: help, neofetch, whoami, ls, ls owned, ls contributed, ls orgs, ls starred, orgs, events, cat readme, open &lt;repo&gt;, theme dark|light, glass clear|tinted, icons default|dark|clear|tinted, sync, date, uname -a, clear`);
+      if (lc === 'whoami') return termPrint(`${escHtml(state.user)} — ${escHtml(state.profile ? state.profile.html_url : '')}`);
+      if (lc === 'neofetch') {
+        const stars = getAllRepos().reduce((s,r)=>s+(r.stargazers_count||0),0);
+        return termPrint(`<span style="color:#64d2ff">      .:'</span>       <b>${escHtml(state.user)}@tahoe26</b>\n<span style="color:#64d2ff">    __ :'__</span>     -------------------\n<span style="color:#30d158"> .'\`__\`-'__\`\`.</span>   <b>Owned</b>: ${getOwnedRepos().length}\n<span style="color:#ffd60a">:__________.-'</span>  <b>Contributed</b>: ${getContributedRepos().length}\n<span style="color:#ff9f0a">:_________:</span>     <b>Orgs</b>: ${state.orgs.length}\n<span style="color:#ff375f"> :_________ \`-</span>  <b>Total Stars</b>: ${stars}\n<span style="color:#bf5af2">  \`.__.-.__.'</span>   <b>Rate Limit</b>: ${state.rateLimit.remaining}/${state.rateLimit.limit}`);
+      }
+      if (lc === 'ls') return termPrint(getAllRepos().map(r=>escHtml(r.full_name)).join('\n') || '(empty)');
+      if (lc === 'ls owned') return termPrint(getOwnedRepos().map(r=>escHtml(r.full_name)).join('\n') || '(none)');
+      if (lc === 'ls contributed') return termPrint(getContributedRepos().map(r=>`${escHtml(r.full_name)} [${r.role}]`).join('\n') || '(none)');
+      if (lc === 'ls orgs') return termPrint(getAllRepos().filter(r=>r.role==='org').map(r=>escHtml(r.full_name)).join('\n') || '(none)');
+      if (lc === 'ls starred') return termPrint(state.starred.map(r=>escHtml(r.full_name)).join('\n') || '(none)');
+      if (lc === 'orgs') return termPrint(state.orgs.map(o=>escHtml(o.login)).join('  ') || '(none)');
+      if (lc === 'events') return termPrint(state.events.slice(0,10).map(e=>`${e.type.replace('Event','')} → ${escHtml(e.repo.name)} (${timeAgo(e.created_at)})`).join('\n') || '(none)');
+      if (lc === 'cat readme') return termPrint(escHtml(state.profileReadme || 'No profile README found.'));
+      if (cmd.toLowerCase() === 'open') {
+        const hit = getAllRepos().find(r => r.name.toLowerCase()===arg.toLowerCase() || r.full_name.toLowerCase()===arg.toLowerCase());
+        if (hit) { openQuickLook(hit.full_name); return termPrint(`Opening Quick Look: ${escHtml(hit.full_name)}`); }
+        return termPrint(`open: repository not found: ${escHtml(arg)}`);
+      }
+      if (lc === 'theme dark' || lc === 'theme light') { state.theme = lc.split(' ')[1]; localStorage.setItem('tahoe_theme', state.theme); applyPrefs(); return termPrint(`Theme → ${state.theme}`); }
+      if (lc === 'glass clear' || lc === 'glass tinted') { setGlass(lc.split(' ')[1]); return termPrint(`Glass → ${state.glass}`); }
+      if (['icons default','icons dark','icons clear','icons tinted'].includes(lc)) { setIconStyle(lc.split(' ')[1]); return termPrint(`Icons → ${state.iconStyle}`); }
+      if (lc === 'sync') { syncAllGitHub(true); return termPrint('Syncing GitHub data…'); }
+      if (lc === 'date') return termPrint(new Date().toString());
+      if (lc === 'uname -a') return termPrint('Darwin MacBook-Pro.local 25.0.0 Tahoe 26.0.1 arm64');
+      termPrint(`<span style="color:#ff5f57">zsh: command not found: ${escHtml(cmd)}</span>`);
+    }
+
+    /* ============================================================
+       APP 4: TEXTEDIT (README viewer)
+       ============================================================ */
+    function openReadmeInTextEdit(fullName) {
+      state.textEditTarget = fullName;
+      openApp('textedit');
+    }
+    function renderTextEdit() {
+      const body = document.getElementById('body-textedit'); if (!body) return;
+      const target = state.textEditTarget || `${state.user}/${state.user}`;
+      body.innerHTML = `
+        <div class="finder-toolbar">
+          <span style="font-size:12px;color:var(--text-secondary)">${escHtml(target)} / README.md</span>
+          <div style="display:flex;gap:6px;align-items:center">
+            <div class="seg-capsule">
+              <button class="seg-btn ${!state.textEditRaw?'active':''}" onclick="state.textEditRaw=false;renderTextEdit()">Rendered</button>
+              <button class="seg-btn ${state.textEditRaw?'active':''}" onclick="state.textEditRaw=true;renderTextEdit()">Raw</button>
+            </div>
+            <button class="lg-pill" style="padding:4px 10px" onclick="copyText(state.readmeCache['${escHtml(target.toLowerCase())}']||state.profileReadme||'','README copied')">Copy</button>
+          </div>
+        </div>
+        <div class="scroll-area" style="flex:1;padding:18px 22px" id="teContent">Loading README…</div>`;
+      const load = state.textEditTarget ? fetchRepoReadme(state.textEditTarget) : Promise.resolve(state.profileReadme);
+      load.then(md => {
+        const el = document.getElementById('teContent'); if (!el) return;
+        el.innerHTML = md ? (state.textEditRaw ? `<pre style="font-family:var(--font-mono);font-size:12px;white-space:pre-wrap">${escHtml(md)}</pre>` : `<div class="md-view">${renderMarkdown(md)}</div>`)
+                          : `<div style="padding:28px;text-align:center;color:var(--text-secondary)">No README.md found for <code>${escHtml(target)}</code>.</div>`;
+      });
+    }
+
+    /* ============================================================
+       APP 5: ACTIVITY MONITOR
+       ============================================================ */
+    function renderActivity() {
+      const body = document.getElementById('body-activity'); if (!body) return;
+      const all = getAllRepos();
+      const counts = {}; all.forEach(r => { if (r.language) counts[r.language] = (counts[r.language]||0)+1; });
+      const langs = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+      const langSum = langs.reduce((s,x)=>s+x[1],0) || 1;
+      const resetStr = state.rateLimit.reset ? new Date(state.rateLimit.reset).toLocaleTimeString('id-ID') : '—';
+
+      let topPanel = '';
+      if (state.activityTab === 'languages') {
+        topPanel = `<div style="padding:14px;border-radius:16px;background:var(--card-bg);border:1px solid var(--lg-divider)">
+          <div style="font-weight:600;margin-bottom:8px">Languages Across All Repos (Owned + Contributed)</div>
+          <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--input-bg);margin-bottom:10px">
+            ${langs.map(([l,c])=>`<div title="${escHtml(l)}: ${c}" style="width:${(c/langSum*100).toFixed(1)}%;background:${LANG_COLORS[l]||'#888'}"></div>`).join('')}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px">
+            ${langs.map(([l,c])=>`<span><span class="lang-dot" style="background:${LANG_COLORS[l]||'#888'}"></span> ${escHtml(l)} <span style="color:var(--text-secondary)">${c} (${((c/langSum)*100).toFixed(0)}%)</span></span>`).join('')||'No language data'}
+          </div>
+        </div>`;
+      } else if (state.activityTab === 'contributions') {
+        topPanel = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px">
+          ${[['Owner',getOwnedRepos().length],['Member',all.filter(r=>r.role==='member').length],['Org',all.filter(r=>r.role==='org').length],['Contributor',all.filter(r=>r.role==='contrib').length],['Fork',all.filter(r=>r.isFork).length]]
+            .map(([k,v])=>`<div style="padding:12px;border-radius:14px;background:var(--card-bg);border:1px solid var(--lg-divider)"><div style="font-size:11px;color:var(--text-secondary)">${k}</div><div style="font-size:22px;font-weight:700">${v}</div></div>`).join('')}
+        </div>`;
+      } else if (state.activityTab === 'events') {
+        topPanel = `<div style="display:flex;flex-direction:column;gap:5px;max-height:140px;overflow-y:auto">
+          ${state.events.slice(0,12).map(e=>`<div style="display:flex;justify-content:space-between;font-size:11.5px;padding:4px 8px;border-radius:8px;background:var(--card-bg)"><span><b>${escHtml(e.type.replace('Event',''))}</b> — ${escHtml(e.repo.name)}</span><span style="color:var(--text-secondary)">${timeAgo(e.created_at)}</span></div>`).join('')||'No events'}
+        </div>`;
+      } else {
+        const rem = Number(state.rateLimit.remaining) || 0, lim = Number(state.rateLimit.limit) || 60;
+        const pct = Math.min(100, Math.round((rem / lim) * 100));
+        topPanel = `<div style="padding:14px;border-radius:16px;background:var(--card-bg);border:1px solid var(--lg-divider);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:600">GitHub REST API Quota</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">Remaining: <b>${state.rateLimit.remaining} / ${state.rateLimit.limit}</b> (${pct}%) • Reset: <b>${resetStr}</b></div>
+          </div>
+          <button class="lg-pill primary" onclick="syncAllGitHub(true)">Sync Now</button>
+        </div>`;
+      }
+
+      body.innerHTML = `
+        <div style="padding:0 14px 10px"><div class="seg-capsule">
+          ${[['languages','Languages'],['contributions','Contributions'],['events','Events'],['api','API Status']].map(([k,l])=>
+            `<button class="seg-btn ${state.activityTab===k?'active':''}" onclick="state.activityTab='${k}';renderActivity()">${l}</button>`).join('')}
+        </div></div>
+        <div class="scroll-area" style="flex:1;padding:0 14px 14px;display:flex;flex-direction:column;gap:12px">
+          ${topPanel}
+          <div style="border-radius:14px;overflow:hidden;border:1px solid var(--lg-divider);background:var(--card-bg)">
+            <table class="finder-table">
+              <thead><tr><th>Repo Name</th><th>Role</th><th>Language</th><th>Stars</th><th>Forks</th><th>Activity</th><th>Size</th><th>Updated</th></tr></thead>
+              <tbody>${all.map(r=>`<tr onclick="openQuickLook('${escHtml(r.full_name)}')">
+                <td style="font-weight:500">${escHtml(r.full_name)}</td>
+                <td>${roleBadgeHtml(r)}</td>
+                <td>${escHtml(r.language||'—')}</td>
+                <td>${r.stargazers_count||0}</td>
+                <td>${r.forks_count||0}</td>
+                <td style="font-size:11px;color:var(--text-secondary)">${escHtml(activitySummary(r)||'—')}</td>
+                <td>${fmtSize(r.size)}</td>
+                <td style="color:var(--text-secondary)">${timeAgo(r.pushed_at)}</td>
+              </tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    /* ============================================================
+       APP 6: ABOUT THIS MAC
+       ============================================================ */
+    function renderAbout() {
+      const body = document.getElementById('body-about'); if (!body) return;
+      const p = state.profile;
+      body.innerHTML = `
+        <div style="padding:18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">
+          ${p && p.avatar_url
+            ? `<img src="${escHtml(p.avatar_url)}" alt="${escHtml(p.login)}" style="width:76px;height:76px;border-radius:999px;border:2px solid var(--lg-border);box-shadow:0 10px 28px rgba(0,0,0,0.35)"/>`
+            : `<div style="width:72px;height:72px">${ICONS.finder}</div>`}
+          <div>
+            <div style="font-size:19px;font-weight:700">${escHtml(p ? (p.name || p.login) : state.user)}</div>
+            <div style="font-size:12px;color:var(--text-secondary)">@${escHtml(state.user)}</div>
+          </div>
+          <div style="width:100%;font-size:11.5px;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--card-bg);border:1px solid var(--lg-divider);margin:6px 0">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Owned</span><b>${getOwnedRepos().length}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Contributed</span><b>${getContributedRepos().length}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Orgs</span><b>${state.orgs.length}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Followers</span><b>${p ? p.followers : '—'}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Following</span><b>${p ? p.following : '—'}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Location</span><b>${escHtml((p&&p.location)||'—')}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">Joined</span><b>${p ? new Date(p.created_at).getFullYear() : '—'}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-secondary)">macOS</span><b>Tahoe 26.0.1</b></div>
+          </div>
+          <div style="display:flex;gap:8px;width:100%">
+            <button class="lg-pill" style="flex:1;justify-content:center" onclick="openApp('settings')">More Info…</button>
+            <a class="lg-pill primary" style="flex:1;justify-content:center" href="https://github.com/${escHtml(state.user)}" target="_blank" rel="noopener">GitHub…</a>
+          </div>
+        </div>`;
+    }
+
+    /* ============================================================
+       APP 7: SYSTEM SETTINGS
+       ============================================================ */
+    function renderSettings() {
+      const body = document.getElementById('body-settings'); if (!body) return;
+      const accents = [['blue','#0a84ff'],['purple','#bf5af2'],['pink','#ff375f'],['red','#ff453a'],['orange','#ff9f0a'],['yellow','#ffd60a'],['green','#30d158'],['graphite','#8e8e93']];
+      let panel = '';
+      if (state.settingsTab === 'appearance') {
+        panel = `<div style="display:flex;flex-direction:column;gap:12px">
+          <div class="cc-card"><div style="display:flex;justify-content:space-between;align-items:center">
+            <span>Theme Mode</span><div class="seg-capsule">
+              <button class="seg-btn ${state.theme==='light'?'active':''}" onclick="state.theme='light';localStorage.setItem('tahoe_theme','light');applyPrefs();renderSettings()">Light</button>
+              <button class="seg-btn ${state.theme==='dark'?'active':''}" onclick="state.theme='dark';localStorage.setItem('tahoe_theme','dark');applyPrefs();renderSettings()">Dark</button>
+            </div></div></div>
+          <div class="cc-card"><div style="display:flex;justify-content:space-between;align-items:center">
+            <span>Glass Style</span><div class="seg-capsule">
+              <button class="seg-btn ${state.glass==='clear'?'active':''}" onclick="setGlass('clear')">Clear Glass</button>
+              <button class="seg-btn ${state.glass==='tinted'?'active':''}" onclick="setGlass('tinted')">Tinted</button>
+            </div></div></div>
+          <div class="cc-card"><div style="margin-bottom:8px">Icon Style</div><div class="seg-capsule" style="width:100%">
+            ${['default','dark','clear','tinted'].map(s=>`<button class="seg-btn ${state.iconStyle===s?'active':''}" style="flex:1" onclick="setIconStyle('${s}')">${s}</button>`).join('')}
+          </div></div>
+          <div class="cc-card"><div style="margin-bottom:8px">Accent Color</div><div style="display:flex;gap:10px;flex-wrap:wrap">
+            ${accents.map(([k,hex])=>`<button onclick="setAccent('${k}')" title="${k}" style="width:22px;height:22px;border-radius:999px;background:${hex};border:${state.accent===k?'2.5px solid var(--text-primary)':'1px solid rgba(255,255,255,0.25)'};cursor:pointer"></button>`).join('')}
+          </div></div>
+        </div>`;
+      } else if (state.settingsTab === 'wallpaper') {
+        panel = `<div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            ${[['tahoe-twilight','Tahoe Twilight'],['tahoe-day','Tahoe Day'],['obsidian','Obsidian Glass'],['sequoia-dusk','Sequoia Dusk']].map(([id,lbl])=>
+              `<button class="lg-pill ${state.wallpaper===id?'primary':''}" style="padding:14px;justify-content:center;border-radius:16px" onclick="setWallpaper('${id}')">${lbl}</button>`).join('')}
+          </div>
+          <label class="cc-card" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" ${state.wpAnimate?'checked':''} onchange="state.wpAnimate=this.checked;localStorage.setItem('tahoe_wp_anim',this.checked);applyPrefs()"/>
+            Animate flowing glass waves
+          </label>
+        </div>`;
+      } else if (state.settingsTab === 'dock') {
+        panel = `<div style="display:flex;flex-direction:column;gap:12px">
+          <div class="cc-card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Dock Size</span><span>${state.dockSize}px</span></div>
+            <input class="cc-slider" type="range" min="38" max="62" value="${state.dockSize}" oninput="state.dockSize=Number(this.value);localStorage.setItem('tahoe_dock_size',this.value);applyPrefs()" />
+          </div>
+          <label class="cc-card" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" ${state.dockMag?'checked':''} onchange="state.dockMag=this.checked;localStorage.setItem('tahoe_dock_mag',this.checked)"/>
+            Enable parabolic magnification
+          </label>
+        </div>`;
+      } else {
+        const resetStr = state.rateLimit.reset ? new Date(state.rateLimit.reset).toLocaleTimeString('id-ID') : '—';
+        panel = `<div style="display:flex;flex-direction:column;gap:10px">
+          <div class="cc-card" style="font-size:12px;color:var(--text-secondary)">
+            Status: <b style="color:var(--text-primary)">${state.syncStatus}</b> •
+            Rate Limit: <b>${state.rateLimit.remaining}/${state.rateLimit.limit}</b> (reset: ${resetStr})<br/>
+            Last sync: <b>${state.lastSync ? new Date(state.lastSync).toLocaleTimeString('id-ID') : '—'}</b> •
+            Total repos: <b>${getAllRepos().length}</b> (${getOwnedRepos().length} owned, ${getContributedRepos().length} contributed)
+          </div>
+          <div class="cc-card" style="display:flex;flex-direction:column;gap:6px">
+            <label style="font-weight:600;font-size:12px">Extra Repositories (one <code>owner/repo</code> per line)</label>
+            <textarea id="setExtraRepos" class="lg-input" rows="4" style="border-radius:12px;font-family:var(--font-mono);font-size:11.5px;resize:vertical" placeholder="organization/project-name">${escHtml(state.extraRepos)}</textarea>
+            <button class="lg-pill" style="align-self:flex-start" onclick="state.extraRepos=document.getElementById('setExtraRepos').value;localStorage.setItem('tahoe_extra_repos',state.extraRepos);syncAllGitHub(true)">Save & Sync</button>
+          </div>
+          <div class="cc-card" style="display:flex;flex-direction:column;gap:6px">
+            <label style="font-weight:600;font-size:12px">GitHub Token (optional, read-only, stored locally)</label>
+            <div style="display:flex;gap:6px">
+              <input id="setTokenInp" type="password" class="lg-input" style="flex:1" value="${escHtml(state.token)}" placeholder="ghp_…" />
+              <button class="lg-pill" onclick="state.token=document.getElementById('setTokenInp').value.trim();if(state.token)localStorage.setItem('tahoe_gh_token',state.token);else localStorage.removeItem('tahoe_gh_token');showToast('Token saved locally')">Save</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="lg-pill primary" onclick="syncAllGitHub(true)">Sync Now</button>
+            <button class="lg-pill" onclick="localStorage.removeItem(cacheKey());showToast('Cache cleared')">Clear Cache</button>
+          </div>
+        </div>`;
+      }
+
+      body.innerHTML = `<div class="finder-shell">
+        <aside class="lg-sidebar">
+          ${[['appearance','Appearance'],['wallpaper','Wallpaper'],['dock','Dock & Menu Bar'],['sync','GitHub Sync']].map(([k,l])=>
+            `<button class="sb-item ${state.settingsTab===k?'active':''}" onclick="state.settingsTab='${k}';renderSettings()">${l}</button>`).join('')}
+        </aside>
+        <div class="finder-main scroll-area" style="padding:14px">${panel}</div>
+      </div>`;
+    }
+
+    function renderTrash() {
+      const body = document.getElementById('body-trash'); if (!body) return;
+      body.innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--text-secondary)">
+        <div style="width:52px;height:52px;opacity:0.75">${ICONS.trash}</div><div>Trash is empty.</div>
+      </div>`;
+    }
+
+    /* ============================================================
+       MENUS, NOTIFICATION CENTER, SPOTLIGHT, LAUNCHPAD, LOCK
+       ============================================================ */
+    function buildMenus() {
+      document.getElementById('menu-apple').innerHTML = `
+        <button class="menu-row" onclick="openApp('about');closeMenus()">About This Mac</button>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="openApp('settings');closeMenus()">System Settings…</button>
+        <button class="menu-row" onclick="syncAllGitHub(true);closeMenus()">Refresh GitHub Data</button>
+        <button class="menu-row" onclick="toggleTheme();closeMenus()">Toggle Appearance</button>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="document.getElementById('sleepScreen').classList.add('open');closeMenus()">Sleep</button>
+        <button class="menu-row" onclick="lockScreen();closeMenus()">Lock Screen</button>
+      `;
+      document.getElementById('menu-file').innerHTML = `
+        <button class="menu-row" onclick="openApp('finder');closeMenus()">New Finder Window</button>
+        <button class="menu-row" onclick="closeApp(state.activeApp);closeMenus()">Close Window <span class="shortcut">⌘W</span></button>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="syncAllGitHub(true);closeMenus()">Sync GitHub Data</button>
+      `;
+      document.getElementById('menu-edit').innerHTML = `
+        <button class="menu-row" onclick="copyText('https://github.com/${escHtml(state.user)}','Profile URL copied');closeMenus()">Copy Profile URL</button>
+      `;
+      document.getElementById('menu-view').innerHTML = `
+        <button class="menu-row" onclick="openApp('finder');state.finder.view='icons';renderFinder();closeMenus()">as Icons</button>
+        <button class="menu-row" onclick="openApp('finder');state.finder.view='list';renderFinder();closeMenus()">as List</button>
+        <button class="menu-row" onclick="openApp('finder');state.finder.view='columns';renderFinder();closeMenus()">as Columns</button>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="toggleTheme();closeMenus()">Toggle Dark / Light</button>
+        <button class="menu-row" onclick="setGlass(state.glass==='clear'?'tinted':'clear');closeMenus()">Toggle Clear / Tinted Glass</button>
+      `;
+      document.getElementById('menu-go').innerHTML = `
+        <button class="menu-row" onclick="openApp('finder');setFinderFilter('all');closeMenus()">All Repositories</button>
+        <button class="menu-row" onclick="openApp('finder');setFinderFilter('owned');closeMenus()">Owned</button>
+        <button class="menu-row" onclick="openApp('finder');setFinderFilter('contributed');closeMenus()">Contributed & Collabs</button>
+        <button class="menu-row" onclick="openApp('finder');setFinderFilter('starred');closeMenus()">Starred</button>
+      `;
+      document.getElementById('menu-window').innerHTML = `
+        <button class="menu-row" onclick="minimizeApp(state.activeApp);closeMenus()">Minimize</button>
+        <button class="menu-row" onclick="toggleZoom(state.activeApp);closeMenus()">Zoom</button>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="tileWindow(state.activeApp,'left');closeMenus()">Left Half</button>
+        <button class="menu-row" onclick="tileWindow(state.activeApp,'right');closeMenus()">Right Half</button>
+        <button class="menu-row" onclick="tileWindow(state.activeApp,'center');closeMenus()">Center</button>
+      `;
+      document.getElementById('menu-help').innerHTML = `
+        <button class="menu-row" onclick="openSpotlight();closeMenus()">Spotlight Search <span class="shortcut">⌘K</span></button>
+        <button class="menu-row" onclick="openApp('terminal');runTermCmd('help');closeMenus()">Terminal Help</button>
+      `;
+      document.getElementById('menu-wifi').innerHTML = `
+        <div class="menu-label">GitHub REST API</div>
+        <div style="padding:4px 11px 6px;font-size:12px;color:var(--text-secondary)">
+          User: <b>@${escHtml(state.user)}</b><br/>
+          Status: <b>${state.syncStatus}</b> • Repos: <b>${getAllRepos().length}</b><br/>
+          Rate Limit: <b>${state.rateLimit.remaining}/${state.rateLimit.limit}</b>
+        </div>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="syncAllGitHub(true);closeMenus()">Sync Now</button>
+      `;
+    }
+
+    function toggleNotifCenter() {
+      const nc = document.getElementById('notifCenter');
+      const was = nc.classList.contains('open');
+      closeMenus();
+      if (was) return;
+      const now = new Date();
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+      const cells = [];
+      for (let i=0;i<firstDay;i++) cells.push(`<div class="cal-cell"></div>`);
+      for (let d=1;d<=daysInMonth;d++) cells.push(`<div class="cal-cell ${d===now.getDate()?'today':''}">${d}</div>`);
+      nc.innerHTML = `
+        <div class="cc-card">
+          <div style="font-weight:700;margin-bottom:8px">${now.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</div>
+          <div class="cal-grid" style="opacity:0.6;margin-bottom:4px"><div>M</div><div>S</div><div>S</div><div>R</div><div>K</div><div>J</div><div>S</div></div>
+          <div class="cal-grid">${cells.join('')}</div>
+        </div>
+        <div class="cc-card">
+          <div style="font-weight:600;margin-bottom:6px">GitHub Stats (@${escHtml(state.user)})</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+            <div><span style="color:var(--text-secondary)">Owned:</span> <b>${getOwnedRepos().length}</b></div>
+            <div><span style="color:var(--text-secondary)">Contributed:</span> <b>${getContributedRepos().length}</b></div>
+            <div><span style="color:var(--text-secondary)">Orgs:</span> <b>${state.orgs.length}</b></div>
+            <div><span style="color:var(--text-secondary)">Followers:</span> <b>${state.profile?state.profile.followers:'—'}</b></div>
+          </div>
+        </div>
+        <div class="cc-card">
+          <div style="font-weight:600;margin-bottom:6px">Recent Activity</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:11.5px">
+            ${state.events.slice(0,5).map(e=>`<div><b>${escHtml(e.type.replace('Event',''))}</b> · ${escHtml(e.repo.name)} <span style="color:var(--text-tertiary)">(${timeAgo(e.created_at)})</span></div>`).join('')||'No recent events'}
+          </div>
+        </div>`;
+      nc.classList.add('open');
+      document.getElementById('liveClock').classList.add('open');
+    }
+
+    function closeMenus() {
+      document.querySelectorAll('.mac-menu').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('[data-menu]').forEach(b => b.classList.remove('open'));
+      document.getElementById('controlCenter').classList.remove('open');
+      document.getElementById('ccBtn').classList.remove('open');
+      document.getElementById('notifCenter').classList.remove('open');
+      document.getElementById('liveClock').classList.remove('open');
+      document.getElementById('repoStackPopover').classList.remove('open');
+      document.getElementById('contextMenu').classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-menu]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const menu = document.getElementById(`menu-${btn.dataset.menu}`);
+        const was = menu.classList.contains('open');
+        closeMenus();
+        if (!was) { buildMenus(); menu.classList.add('open'); btn.classList.add('open'); }
+      });
+    });
+    document.getElementById('ccBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      const cc = document.getElementById('controlCenter');
+      const was = cc.classList.contains('open');
+      closeMenus();
+      if (!was) { cc.classList.add('open'); e.currentTarget.classList.add('open'); }
+    });
+    document.getElementById('liveClock').addEventListener('click', e => { e.stopPropagation(); toggleNotifCenter(); });
+    document.addEventListener('click', () => { closeMenus(); document.querySelectorAll('.desk-icon').forEach(x=>x.classList.remove('selected')); });
+
+    // Desktop right-click menu
+    document.getElementById('desktop').addEventListener('contextmenu', e => {
+      if (e.target.closest('.mac-window')) return;
+      e.preventDefault(); closeMenus();
+      const cm = document.getElementById('contextMenu');
+      cm.style.left = `${Math.min(e.clientX, window.innerWidth - 216)}px`;
+      cm.style.top = `${Math.min(e.clientY, window.innerHeight - 190)}px`;
+      cm.innerHTML = `
+        <button class="menu-row" onclick="openApp('finder');setFinderFilter('all');closeMenus()">Open Repositories</button>
+        <button class="menu-row" onclick="openApp('finder');setFinderFilter('contributed');closeMenus()">Open Contributed</button>
+        <button class="menu-row" onclick="openApp('about');closeMenus()">Get Info</button>
+        <div class="menu-sep"></div>
+        <button class="menu-row" onclick="openApp('settings');state.settingsTab='wallpaper';renderSettings();closeMenus()">Change Wallpaper…</button>
+        <button class="menu-row" onclick="toggleTheme();closeMenus()">Toggle Appearance</button>
+        <button class="menu-row" onclick="syncAllGitHub(true);closeMenus()">Reload GitHub Data</button>
+      `;
+      cm.classList.add('open');
+    });
+
+    // Unified Tahoe Spotlight Search
+    let spItems = [], spIdx = 0;
+    function openSpotlight() {
+      closeMenus();
+      document.getElementById('spotlightOverlay').classList.add('open');
+      const inp = document.getElementById('spotlightInput'); inp.value = '';
+      renderSpotlight();
+      setTimeout(() => inp.focus(), 20);
+    }
+    function closeSpotlight() { document.getElementById('spotlightOverlay').classList.remove('open'); }
+    function renderSpotlight() {
+      const q = document.getElementById('spotlightInput').value.trim().toLowerCase();
+      document.getElementById('spFilters').innerHTML = [['all','All'],['apps','Apps'],['repos','Repos'],['contributed','Contributed'],['actions','Actions']]
+        .map(([k,l])=>`<button class="lg-pill ${state.spFilter===k?'primary':''}" style="padding:3px 10px;font-size:11px" onclick="state.spFilter='${k}';renderSpotlight()">${l}</button>`).join('');
+
+      const items = [];
+      if (state.spFilter === 'all' || state.spFilter === 'apps') {
+        APP_DEFS.filter(a=>!a.sep && a.title.toLowerCase().includes(q)).forEach(a => items.push({
+          label: a.title, sub: 'Application', act: () => a.id==='launchpad'?toggleLaunchpad():(a.id==='stack'?toggleRepoStack():openApp(a.id))
+        }));
+      }
+      if (state.spFilter === 'all' || state.spFilter === 'repos' || state.spFilter === 'contributed') {
+        const pool = state.spFilter === 'contributed' ? getContributedRepos() : getAllRepos();
+        pool.filter(r => !q || r.full_name.toLowerCase().includes(q) || (r.description||'').toLowerCase().includes(q) || (r.language||'').toLowerCase().includes(q))
+          .slice(0, 14).forEach(r => items.push({ label: r.full_name, sub: `${r.role} • ${r.language||'Repo'}`, act: () => openQuickLook(r.full_name) }));
+      }
+      if (state.spFilter === 'all' || state.spFilter === 'actions') {
+        [
+          ['Toggle Dark / Light Mode', () => toggleTheme()],
+          ['Toggle Clear / Tinted Glass', () => setGlass(state.glass==='clear'?'tinted':'clear')],
+          ['Sync GitHub Data Now', () => syncAllGitHub(true)],
+          ['Lock Screen', () => lockScreen()]
+        ].filter(([l])=>!q || l.toLowerCase().includes(q)).forEach(([l,act])=>items.push({ label: l, sub: 'Action', act }));
+      }
+      spItems = items; spIdx = 0;
+      document.getElementById('spotlightResults').innerHTML = items.map((it,i)=>
+        `<div class="sp-row ${i===0?'active':''}" onclick="spItems[${i}].act();closeSpotlight()">
+          <span style="font-weight:500">${escHtml(it.label)}</span>
+          <span style="font-size:11px;opacity:0.7">${escHtml(it.sub)}</span>
+        </div>`).join('') || `<div style="padding:18px;text-align:center;color:var(--text-secondary)">No results</div>`;
+    }
+    document.getElementById('spotlightInput').addEventListener('input', renderSpotlight);
+    document.getElementById('spotlightInput').addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); spIdx = Math.min(spItems.length-1, spIdx+1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); spIdx = Math.max(0, spIdx-1); }
+      else if (e.key === 'Enter' && spItems[spIdx]) { spItems[spIdx].act(); closeSpotlight(); return; }
+      else return;
+      document.querySelectorAll('#spotlightResults .sp-row').forEach((r,i)=>r.classList.toggle('active',i===spIdx));
+    });
+
+    // Launchpad
+    function toggleLaunchpad() {
+      const lp = document.getElementById('launchpadOverlay');
+      lp.classList.toggle('open');
+      if (lp.classList.contains('open')) { document.getElementById('launchpadSearch').value = ''; renderLaunchpad(''); }
+    }
+    function closeLaunchpad() { document.getElementById('launchpadOverlay').classList.remove('open'); }
+    function renderLaunchpad(q = '') {
+      const lq = q.toLowerCase();
+      const apps = APP_DEFS.filter(a=>!a.sep && a.id!=='launchpad' && a.title.toLowerCase().includes(lq));
+      const repos = getAllRepos().filter(r=>r.full_name.toLowerCase().includes(lq)).slice(0, 18);
+      document.getElementById('launchpadGrid').innerHTML =
+        apps.map(a=>`<div class="lp-item" onclick="closeLaunchpad();${a.id==='stack'?'toggleRepoStack()':`openApp('${a.id}')`}"><div style="width:58px;height:58px">${a.icon}</div><span>${a.title}</span></div>`).join('') +
+        repos.map(r=>`<div class="lp-item" onclick="closeLaunchpad();openQuickLook('${escHtml(r.full_name)}')">${folderSvgForRole(r.isFork&&r.role==='owner'?'fork':r.role,54)}<span>${escHtml(r.name)}</span></div>`).join('');
+    }
+
+    // Lock Screen
+    function lockScreen() { document.getElementById('lockScreen').classList.add('open'); }
+    function unlockScreen() { document.getElementById('lockScreen').classList.remove('open'); }
+
+    // Global Keyboard Shortcuts
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSpotlight(); }
+      else if (e.key === 'Escape') { closeMenus(); closeSpotlight(); closeQuickLook(); closeLaunchpad(); }
+      else if (e.key === 'Enter' && document.getElementById('lockScreen').classList.contains('open')) { unlockScreen(); }
+      else if (e.key === ' ' && state.activeApp === 'finder' && isOpen('finder') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+        if (state.finder.selectedKey) { e.preventDefault(); openQuickLook(state.finder.selectedKey); }
+      }
+    });
+
+    /* ============================================================
+       BOOTSTRAP
+       ============================================================ */
+    window.onload = () => {
+      applyPrefs();
+      updateClock();
+      setInterval(updateClock, 1000);
+      initBattery();
+      renderDesktopIcons();
+      renderDock();
+
+      openApp('finder');
+      if (window.innerWidth >= 1024) openApp('about');
+      focusApp('finder');
+
+      syncAllGitHub(false);
+    };
+  </script>
 </body>
 </html>
